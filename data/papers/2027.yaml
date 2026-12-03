@@ -129,10 +129,10 @@
   year: 2027
   category: other-system
   tags: [security, hubness]
+  url: https://www.vldb.org/pvldb/vol20/p31-li.pdf
   arxiv: https://arxiv.org/abs/2604.05480
   code: https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database
-  status: accepted
-  source: preprint
+  source: pvldb
 
 - title: 'CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale'
   authors: [Shixin Wan, Guoyu Hu, Yifan Wu, et al.]
@@ -140,9 +140,9 @@
   year: 2027
   category: hybrid-algorithm
   tags: [graph, cross-modal, dynamic]
+  url: https://www.vldb.org/pvldb/vol20/p95-wan.pdf
   arxiv: https://arxiv.org/abs/2610.11230
-  status: accepted
-  source: preprint
+  source: pvldb
 
 - title: 'DiskVecLab: A Deployment-Realistic Evaluation Framework for Disk-Based Vector Search'
   authors: [Yuxiang Wang, Yongxin Tong, Shuyuan Li, et al.]
@@ -160,8 +160,8 @@
   year: 2027
   category: other-system
   tags: [privacy, mpc, graph]
-  status: accepted
-  source: preprint
+  url: https://www.vldb.org/pvldb/vol20/p284-zhang.pdf
+  source: pvldb
 
 - title: 'VectorMaton: Efficient Vector Search with Pattern Constraints via an Enhanced Suffix Automaton'
   authors: [Haoxuan Xie, Siqiang Luo]

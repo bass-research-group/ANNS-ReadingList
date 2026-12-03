@@ -10,12 +10,12 @@ ANNS and vector search papers at VLDB, all years. Generated from [`data/papers/`
 
 ### Hybrid Search Algorithms
 
-- **CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale** *(accepted, to appear)*<br>Shixin Wan, Guoyu Hu, Yifan Wu, et al. [[arXiv]](https://arxiv.org/abs/2610.11230) `graph` `cross-modal` `dynamic`
+- **CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale**<br>Shixin Wan, Guoyu Hu, Yifan Wu, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p95-wan.pdf) [[arXiv]](https://arxiv.org/abs/2610.11230) `graph` `cross-modal` `dynamic`
 
 ### Vector Databases & Other Systems
 
-- **Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects** *(accepted, to appear)*<br>Hanxi Li, Jiale Lao, Zhengmao Ye, et al. [[arXiv]](https://arxiv.org/abs/2604.05480) [[code]](https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database) `security` `hubness`
-- **HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search** *(accepted, to appear)*<br>Fahong Zhang, Weijie Jin, Lixu Wang, et al. `privacy` `mpc` `graph`
+- **Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects**<br>Hanxi Li, Jiale Lao, Zhengmao Ye, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p31-li.pdf) [[arXiv]](https://arxiv.org/abs/2604.05480) [[code]](https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database) `security` `hubness`
+- **HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search**<br>Fahong Zhang, Weijie Jin, Lixu Wang, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p284-zhang.pdf) `privacy` `mpc` `graph`
 
 ### Benchmarks
 

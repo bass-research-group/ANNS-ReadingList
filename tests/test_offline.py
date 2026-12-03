@@ -177,3 +177,38 @@ def test_cut_off_titles_are_dropped_and_near_duplicates_matched():
     added, _ = update.merge(papers, [rec], CFG, log=lambda m: None)
     assert not added
     assert update.NON_PAPER.search("Reproducibility Report for SC25 Paper DRIM-ANN")
+
+
+def test_community_list_parser():
+    recs = update.parse_community_list((FIX / "community-lists-excerpt.md").read_text(), CFG)
+    by = {r["title"].split(":")[0]: r for r in recs}
+    assert set(by) == {"CAMP-HNSW", "Fast Label-Filtering Approximate Nearest Neighbor Search via Progressive "
+                       "Label Set Stratification", "MERIT", "GustANN", "Filtered Vector Search",
+                       "UAccelerating Approximate Nearest Neighbor Search in Hierarchical Graphs"}  # no arXiv/2019
+    assert (by["CAMP-HNSW"]["venue"], by["CAMP-HNSW"]["year"]) == ("VLDB", 2027)
+    assert "status" not in by["CAMP-HNSW"] and by["CAMP-HNSW"]["url"].endswith("p438-jin.pdf")
+    assert by["MERIT"]["status"] == "accepted" and by["MERIT"]["arxiv"].endswith("2607.29173")
+
+
+def test_title_variants_match_known_papers():
+    """Variants seen across sources: system-name prefix, renamed subtitle, typo."""
+    recs = update.parse_community_list((FIX / "community-lists-excerpt.md").read_text(), CFG)
+    variants = [r for r in recs if r["title"].split(":")[0] in
+                ("GustANN", "Filtered Vector Search", "UAccelerating Approximate Nearest Neighbor Search in "
+                 "Hierarchical Graphs")]
+    papers = load_papers()
+    added, _ = update.merge(papers, variants, CFG, log=lambda m: None)
+    assert added == []
+    # ...while two different papers with similar titles stay apart
+    assert update.near_duplicate(norm_title("Dynamic Graph Indexing for Label-Filtered Approximate Nearest "
+                                            "Neighbor Search"),
+                                 {norm_title("Efficient Dynamic Indexing for Range Filtered Approximate Nearest "
+                                             "Neighbor Search"): {}}, fuzzy=True) is None
+
+
+def test_pvldb_volume_in_arxiv_comment_and_rollover_issue():
+    assert update.accepted_venue_year("Accepted to PVLDB Vol. 20", ["VLDB"], 2027, volume="20")
+    assert update.accepted_venue_year("To appear in PVLDB 20(3)", ["VLDB"], 2027, volume="20")
+    assert not update.accepted_venue_year("PVLDB 19 (2026)", ["VLDB"], 2027, volume="20")
+    text = (FIX / "sparql-journals-pvldb-pvldb19-trimmed.json").read_text()
+    assert update.parse_sparql_toc(text, "VLDB", 2026, issues={"999"}) == []

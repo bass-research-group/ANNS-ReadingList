@@ -114,6 +114,16 @@
   code: https://github.com/YuexuanXu7/iRangeGraph
   source: dblp
 
+- title: 'MicroNN: An On-device Disk-resident Updatable Vector Database'
+  authors: [Pound et al.]
+  venue: SIGMOD
+  year: 2025
+  category: out-of-core-system
+  tags: [on-device, dynamic, disk]
+  url: https://dl.acm.org/doi/abs/10.1145/3722212.3724444
+  note: SIGMOD 2025 Industrial Track (Companion proceedings).
+  source: companion
+
 - title: 'MIRAGE-ANNS: Mixed Approach Graph-based Indexing for Approximate Nearest Neighbor Search'
   authors: [Sairaj Voruganti, M. Tamer Özsu]
   venue: SIGMOD
@@ -424,6 +434,18 @@
   pdf: https://www.vldb.org/pvldb/vol18/p4723-li.pdf
   code: https://github.com/BillyZhaohengLi/SIEVE-vldb25
   source: dblp
+
+- title: 'Steiner-Hardness: A Query Hardness Measure for Graph-Based ANN Indexes'
+  authors: [Zeyu Wang, Qitong Wang, Xiaoxing Cheng, Peng Wang, Themis Palpanas, Wei Wang]
+  venue: VLDB
+  year: 2025
+  category: benchmark
+  tags: [graph, hardness]
+  url: https://vldb.org/pvldb/vol17/p4668-wang.pdf
+  arxiv: https://arxiv.org/abs/2408.13899
+  code: https://github.com/DSM-fudan/Steiner-hardness
+  note: PVLDB 17(13), presented at VLDB 2025.
+  source: pvldb
 
 - title: Turbocharging Vector Databases using Modern SSDs
   authors: [Joobo Shim, Jaewon Oh, Hongchan Roh, Jaeyoung Do, Sang-Won Lee]

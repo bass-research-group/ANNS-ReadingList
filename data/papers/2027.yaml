@@ -194,6 +194,17 @@
   url: https://www.vldb.org/pvldb/vol20/p284-zhang.pdf
   source: pvldb
 
+- title: 'MERIT: Efficient In-Place Deletion for Dynamic Graph-Based Approximate Nearest Neighbor Indexes'
+  authors: [Wu et al.]
+  venue: VLDB
+  year: 2027
+  category: indexing-algorithm
+  tags: [dynamic, graph]
+  arxiv: https://arxiv.org/abs/2607.29173
+  status: accepted
+  note: VLDB 2027 per awesome-vector-ANN-search-papers; not yet confirmed.
+  source: community-list
+
 - title: 'NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search'
   authors: [Jaeyong Song, Hongsun Jang, Changmin Shin, Seongyeon Park, Yong Jae Ryoo, Seo Jin Park, Jinho Lee]
   venue: VLDB

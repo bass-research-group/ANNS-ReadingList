@@ -7,6 +7,7 @@ ANNS and vector search papers at VLDB, all years. Generated from [`data/papers/`
 ### ANNS Indexing Algorithms
 
 - **CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring**<br>Huijun Jin, Sanghyun Park [[paper]](https://www.vldb.org/pvldb/vol20/p438-jin.pdf) [[code]](https://github.com/huijunjin/CAMP-HNSW) `graph` `ood` `cache-aware`
+- **MERIT: Efficient In-Place Deletion for Dynamic Graph-Based Approximate Nearest Neighbor Indexes** *(accepted, to appear)*<br>Wu et al. [[arXiv]](https://arxiv.org/abs/2607.29173) `dynamic` `graph`<br><sub>VLDB 2027 per awesome-vector-ANN-search-papers; not yet confirmed.</sub>
 
 ### ANNS Search Optimization & Tuning
 
@@ -154,6 +155,7 @@ ANNS and vector search papers at VLDB, all years. Generated from [`data/papers/`
 ### Benchmarks
 
 - **BigVectorBench: Heterogeneous Data Embedding and Compound Queries are Essential in Evaluating Vector Databases**<br>Guoxin Kang, Zhongxin Ge, Jingpei Hu, Xueya Zhang, Lei Wang, Jianfeng Zhan [[paper]](https://www.vldb.org/pvldb/vol18/p1536-zhan.pdf) [[code]](https://github.com/BenchCouncil/BigVectorBench)
+- **Steiner-Hardness: A Query Hardness Measure for Graph-Based ANN Indexes**<br>Zeyu Wang, Qitong Wang, Xiaoxing Cheng, Peng Wang, Themis Palpanas, Wei Wang [[paper]](https://vldb.org/pvldb/vol17/p4668-wang.pdf) [[arXiv]](https://arxiv.org/abs/2408.13899) [[code]](https://github.com/DSM-fudan/Steiner-hardness) `graph` `hardness`<br><sub>PVLDB 17(13), presented at VLDB 2025.</sub>
 
 ### Surveys
 

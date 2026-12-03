@@ -80,3 +80,5 @@ CatKV: Accelerating Position-Independent Caching with Context-Adaptive KV Cache 
 DARIC: A Position-Independent KV Cache Reuse System with Distribution-Aware Recomputation
 Adaptive Ensemble Indexing for Temporal Information Retrieval via Learned Cost Models
 MemLLM: End-to-End In-Storage Acceleration of Retrieval-Augmented Generation using Precomputed KV Caches
+Gisma: Giant-Step-Small-Step Indexing for Approximate Similarity Search in Graph Databases
+EmbedPart: Embedding-Driven Graph Partitioning for Scalable Graph Neural Network Training

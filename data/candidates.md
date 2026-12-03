@@ -4,4 +4,4 @@ Papers from 2025–2027 whose titles match only the weak keywords in `config.yam
 
 To keep a paper, add it to `data/papers/<year>.yaml`. To dismiss it, add its title to `data/excluded.txt`.
 
-_None._
+- [VLDB 2027] EmbedPart: Embedding-Driven Graph Partitioning for Scalable Graph Neural Network Training (https://www.vldb.org/pvldb/vol20/p885-merkel.pdf)

@@ -177,6 +177,7 @@
   category: out-of-core-system
   tags: [disk]
   url: https://doi.org/10.1145/3802045
+  arxiv: https://arxiv.org/abs/2602.23342
   code: https://github.com/AlayaDB-AI/AlayaLite
   source: dblp
 
@@ -438,6 +439,17 @@
   arxiv: https://arxiv.org/abs/2506.00812
   code: https://github.com/Supercomputing-System-AI-Lab/VecFlow
   source: dblp
+
+- title: 'Vector Search for the Future: From Memory-Resident, Static Heterogeneous Storage, to Cloud-Native Architectures'
+  authors: [(see list)]
+  venue: SIGMOD
+  year: 2026
+  category: survey
+  tags: [disk, cloud]
+  arxiv: https://arxiv.org/abs/2601.01937
+  status: accepted
+  note: Survey/tutorial; venue as listed by awesome-olap-paper, not yet confirmed.
+  source: community-list
 
 - title: 'WoW: A Window-to-Window Incremental Index for Range-Filtering Approximate Nearest Neighbor Search'
   authors: [Ziqi Wang, Jingzhe Zhang, Wei Hu]

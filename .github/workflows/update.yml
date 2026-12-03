@@ -54,8 +54,8 @@ jobs:
           git diff --staged --quiet || git commit -m "Update reading list $(date -u +%Y-%m-%d)"
           git push
 
-      - name: Open an issue if fetching failed
-        if: steps.fetch.outcome == 'failure'
+      - name: Open an issue if the run failed
+        if: failure() || steps.fetch.outcome == 'failure'  # any failed step, not only fetching
         uses: actions/github-script@v8
         with:
           script: |
@@ -64,5 +64,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `Reading-list update failed on ${new Date().toISOString().slice(0, 10)}`,
-              body: `scripts/update.py failed. Whatever it fetched before failing was still committed.\n\nRun log: ${run}\n\nUsually a transient DBLP/arXiv outage or rate limit: re-run the workflow.`,
+              body: `The reading-list update failed (see the failed step in the run log). Nothing is lost if only fetching failed; if the commit step failed, the fetched changes were not saved.\n\nRun log: ${run}\n\nUsually a transient DBLP/arXiv outage or rate limit: re-run the workflow.`,
             });

@@ -83,7 +83,7 @@ ANNS and vector search papers at SIGMOD, all years. Generated from [`data/papers
 ### Out-of-Core ANNS Systems
 
 - **DiskJoin: Large-scale Vector Similarity Join with SSD**<br>Yanqi Chen, Xiao Yan, Alexandra Meliou, Eric Lo [[paper]](https://doi.org/10.1145/3769780) [[arXiv]](https://arxiv.org/abs/2508.18494) [[code]](https://github.com/iidyc/DiskJoin) `disk` `join`
-- **Efficient Index Layout and Search Strategy for Large-scale High-dimensional Vector Similarity Search**<br>Weijian Chen, Haotian Liu, Yangshen Deng, Long Xiang, Liang Huang, Bo Tang [[paper]](https://doi.org/10.1145/3802045) [[code]](https://github.com/AlayaDB-AI/AlayaLite) `disk`
+- **Efficient Index Layout and Search Strategy for Large-scale High-dimensional Vector Similarity Search**<br>Weijian Chen, Haotian Liu, Yangshen Deng, Long Xiang, Liang Huang, Bo Tang [[paper]](https://doi.org/10.1145/3802045) [[arXiv]](https://arxiv.org/abs/2602.23342) [[code]](https://github.com/AlayaDB-AI/AlayaLite) `disk`
 - **GPS: Revisiting the Data Layout for Disk-based High-Dimensional Vector Search**<br>Peiqi Yin, Xiao Yan, Qihui Zhou, Hui Li, Xiaolu Li, Meiling Wang, et al. [[paper]](https://doi.org/10.1145/3802069) [[code]](https://github.com/yinpeiqi/Gorgeous) `disk`
 
 ### Distributed ANNS Systems
@@ -109,6 +109,10 @@ ANNS and vector search papers at SIGMOD, all years. Generated from [`data/papers
 - **Building Stateless Serverless Vector DBs via Block-based Data Partitioning**<br>Daniel Barcelona Pons, Raúl Gracia Tinedo, Albert Cañadilla-Domingo, Xavier Roca-Canals, Pedro García López [[paper]](https://doi.org/10.1145/3769769) [[code]](https://github.com/neardata-eu/serverless-vdb) `serverless`
 - **Through the Lens of Hubness: A Revisit on Graph-Based Approximate Nearest Neighbor Search: [Experiments & Analysis]**<br>Xiaoliang Xu, Haonan Dai, Can Li, Mengzhao Wang, Qiang Yue [[paper]](https://doi.org/10.1145/3802120) [[code]](https://github.com/H40NaN/GraphANNS-Hubness) `graph`
 
+### Surveys
+
+- **Vector Search for the Future: From Memory-Resident, Static Heterogeneous Storage, to Cloud-Native Architectures** *(accepted, to appear)*<br>(see list) [[arXiv]](https://arxiv.org/abs/2601.01937) `disk` `cloud`<br><sub>Survey/tutorial; venue as listed by awesome-olap-paper, not yet confirmed.</sub>
+
 ## SIGMOD 2025
 
 ### ANNS Indexing Algorithms
@@ -130,6 +134,10 @@ ANNS and vector search papers at SIGMOD, all years. Generated from [`data/papers
 ### Hybrid Search Algorithms
 
 - **DEG: Efficient Hybrid Vector Search Using the Dynamic Edge Navigation Graph**<br>Ziqi Yin, Jianyang Gao, Pasquale Balsebre, Gao Cong, Cheng Long [[paper]](https://doi.org/10.1145/3709679) [[arXiv]](https://arxiv.org/abs/2502.07343) [[code]](https://github.com/Heisenberg-Yin/DEG) `hybrid` `graph`
+
+### Out-of-Core ANNS Systems
+
+- **MicroNN: An On-device Disk-resident Updatable Vector Database**<br>Pound et al. [[paper]](https://dl.acm.org/doi/abs/10.1145/3722212.3724444) `on-device` `dynamic` `disk`<br><sub>SIGMOD 2025 Industrial Track (Companion proceedings).</sub>
 
 ### Vector Databases & Other Systems
 

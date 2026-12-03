@@ -61,16 +61,23 @@ or artifact, where one exists.
 
 [`.github/workflows/update.yml`](.github/workflows/update.yml) runs on the 2nd of every month (and on demand from the Actions tab):
 
-1. [`scripts/update.py`](scripts/update.py) pulls accepted-paper lists from DBLP (through
-   [csconf-papers](https://github.com/RealZST/csconf-papers) and the DBLP SPARQL endpoint), reads official accepted-paper pages
-   listed under `official` in `config.yaml` (currently [SIGMOD's](https://2027.sigmod.org/sigmod_papers.shtml), the [SC program](https://sc26.conference-program.com/) and the [MICRO program](https://www.microarch.org/micro59/program/)), and searches
-   arXiv for preprints whose comments say they were accepted to one of the venues.
+1. [`scripts/update.py`](scripts/update.py) collects candidate papers from five kinds of sources:
+   - **DBLP**, through [csconf-papers](https://github.com/RealZST/csconf-papers) and the DBLP SPARQL endpoint. This
+     includes the last issue of the previous PVLDB volume, which is presented at the following year's VLDB.
+   - **Official pages** listed under `official` in `config.yaml`: [SIGMOD's accepted papers](https://2027.sigmod.org/sigmod_papers.shtml),
+     the [PVLDB volume page](https://www.vldb.org/pvldb/volumes/20/) (read every run, since PVLDB publishes monthly), and the
+     [MICRO](https://www.microarch.org/micro59/program/) and [SC](https://sc26.conference-program.com/) programs.
+   - **Community lists** listed under `lists` ([awesome-olap-paper](https://github.com/Wind-Gone/awesome-olap-paper),
+     [awesome-vector-ANN-search-papers](https://github.com/SimoneZeng/awesome-vector-ANN-search-papers)), which often list
+     new papers weeks before DBLP does.
+   - **arXiv** preprints whose comments say they were accepted to one of the venues (including "PVLDB 20(3)"-style comments).
+   - Titles are matched across sources even when they differ slightly (a system-name prefix, a typo, a renamed subtitle).
    - Papers already listed get missing links filled in. A paper marked *accepted* gets its official link once DBLP has it, and loses the mark.
    - New papers whose titles clearly match (`keywords.strong` in `config.yaml`) are added with a guessed sub-topic and marked *auto-added*.
    - Weaker matches go to [`data/candidates.md`](data/candidates.md) for a person to accept or dismiss.
    - Papers with an arXiv preprint but no code link get one if the arXiv abstract or comments point to GitHub/GitLab.
 2. [`scripts/build.py`](scripts/build.py) re-renders this README, the per-venue pages and the archive.
-3. The result is committed; if fetching failed, an issue is opened.
+3. The result is committed. If any step fails, an issue is opened.
 
 The updater never deletes a paper.
 
@@ -91,15 +98,15 @@ Pushing changes under `data/` to `main` also re-renders the pages automatically.
 ## Paper list
 
 <!-- BEGIN GENERATED -->
-**177** papers from 2025 on.
+**181** papers from 2025 on.
 
 | Venue | 2025 | 2026 | 2027 | Total |
 |---|---|---|---|---|
 | [SOSP](papers/by-venue/SOSP.md) | — | — | — | 0 |
 | [OSDI](papers/by-venue/OSDI.md) | 3 | 2 | — | 5 |
 | [ASPLOS](papers/by-venue/ASPLOS.md) | 1 | — | — | 1 |
-| [SIGMOD](papers/by-venue/SIGMOD.md) | 17 | 43 | 12 | 72 |
-| [VLDB](papers/by-venue/VLDB.md) | 26 | 33 | 14 | 73 |
+| [SIGMOD](papers/by-venue/SIGMOD.md) | 18 | 44 | 12 | 74 |
+| [VLDB](papers/by-venue/VLDB.md) | 27 | 33 | 15 | 75 |
 | [MLSys](papers/by-venue/MLSys.md) | — | 3 | — | 3 |
 | [ISCA](papers/by-venue/ISCA.md) | 7 | 1 | — | 8 |
 | [MICRO](papers/by-venue/MICRO.md) | 2 | 5 | — | 7 |
@@ -109,19 +116,19 @@ Pushing changes under `data/` to `main` also re-renders the pages automatically.
 
 | Sub-topic | 2025 | 2026 | 2027 | Total |
 |---|---|---|---|---|
-| [Algorithms: ANNS Indexing Algorithms](#anns-indexing-algorithms) | 13 | 17 | 4 | 34 |
+| [Algorithms: ANNS Indexing Algorithms](#anns-indexing-algorithms) | 13 | 17 | 5 | 35 |
 | [Algorithms: ANNS Search Optimization & Tuning](#anns-search-optimization--tuning) | 2 | 11 | 2 | 15 |
 | [Algorithms: Filtered ANNS Algorithms](#filtered-anns-algorithms) | 8 | 10 | 3 | 21 |
 | [Algorithms: Hybrid Search Algorithms](#hybrid-search-algorithms) | 1 | 1 | 4 | 6 |
 | [Systems: GPU-Accelerated ANNS Systems](#gpu-accelerated-anns-systems) | 0 | 14 | 1 | 15 |
-| [Systems: Out-of-Core ANNS Systems](#out-of-core-anns-systems) | 3 | 4 | 1 | 8 |
+| [Systems: Out-of-Core ANNS Systems](#out-of-core-anns-systems) | 4 | 4 | 1 | 9 |
 | [Systems: Distributed ANNS Systems](#distributed-anns-systems) | 4 | 4 | 3 | 11 |
 | [Systems: Vector Databases & Other Systems](#vector-databases--other-systems) | 13 | 9 | 7 | 29 |
 | [Architecture: FPGA & In-storage Acceleration](#fpga--in-storage-acceleration) | 4 | 3 | 0 | 7 |
 | [Architecture: Domain-specific Accelerators](#domain-specific-accelerators) | 9 | 3 | 0 | 12 |
-| [Experiments & Analysis: Benchmarks](#benchmarks) | 2 | 9 | 1 | 12 |
+| [Experiments & Analysis: Benchmarks](#benchmarks) | 3 | 9 | 1 | 13 |
 | [Experiments & Analysis: Workload Characterization](#workload-characterization) | 1 | 4 | 0 | 5 |
-| [Experiments & Analysis: Surveys](#surveys) | 1 | 1 | 0 | 2 |
+| [Experiments & Analysis: Surveys](#surveys) | 1 | 2 | 0 | 3 |
 
 ### Algorithms
 
@@ -139,6 +146,7 @@ _Index structures (graph, IVF/clustering, tree, hashing), quantization, index co
 **VLDB 2027**
 
 - **CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring**<br>Huijun Jin, Sanghyun Park [[paper]](https://www.vldb.org/pvldb/vol20/p438-jin.pdf) [[code]](https://github.com/huijunjin/CAMP-HNSW) `graph` `ood` `cache-aware`
+- **MERIT: Efficient In-Place Deletion for Dynamic Graph-Based Approximate Nearest Neighbor Indexes** *(accepted, to appear)*<br>Wu et al. [[arXiv]](https://arxiv.org/abs/2607.29173) `dynamic` `graph`<br><sub>VLDB 2027 per awesome-vector-ANN-search-papers; not yet confirmed.</sub>
 
 **SIGMOD 2026**
 
@@ -349,12 +357,16 @@ _Indexes larger than DRAM, kept on SSD or disk, or spread across tiered or disag
 **SIGMOD 2026**
 
 - **DiskJoin: Large-scale Vector Similarity Join with SSD**<br>Yanqi Chen, Xiao Yan, Alexandra Meliou, Eric Lo [[paper]](https://doi.org/10.1145/3769780) [[arXiv]](https://arxiv.org/abs/2508.18494) [[code]](https://github.com/iidyc/DiskJoin) `disk` `join`
-- **Efficient Index Layout and Search Strategy for Large-scale High-dimensional Vector Similarity Search**<br>Weijian Chen, Haotian Liu, Yangshen Deng, Long Xiang, Liang Huang, Bo Tang [[paper]](https://doi.org/10.1145/3802045) [[code]](https://github.com/AlayaDB-AI/AlayaLite) `disk`
+- **Efficient Index Layout and Search Strategy for Large-scale High-dimensional Vector Similarity Search**<br>Weijian Chen, Haotian Liu, Yangshen Deng, Long Xiang, Liang Huang, Bo Tang [[paper]](https://doi.org/10.1145/3802045) [[arXiv]](https://arxiv.org/abs/2602.23342) [[code]](https://github.com/AlayaDB-AI/AlayaLite) `disk`
 - **GPS: Revisiting the Data Layout for Disk-based High-Dimensional Vector Search**<br>Peiqi Yin, Xiao Yan, Qihui Zhou, Hui Li, Xiaolu Li, Meiling Wang, et al. [[paper]](https://doi.org/10.1145/3802069) [[code]](https://github.com/yinpeiqi/Gorgeous) `disk`
 
 **OSDI 2025**
 
 - **Achieving Low-Latency Graph-Based Vector Search via Aligning Best-First Search Algorithm with SSD**<br>Hao Guo, Youyou Lu [[paper]](https://www.usenix.org/conference/osdi25/presentation/guo) [[pdf]](https://www.usenix.org/system/files/osdi25-guo.pdf) [[code]](https://github.com/thustorage/PipeANN) `disk` `graph`
+
+**SIGMOD 2025**
+
+- **MicroNN: An On-device Disk-resident Updatable Vector Database**<br>Pound et al. [[paper]](https://dl.acm.org/doi/abs/10.1145/3722212.3724444) `on-device` `dynamic` `disk`<br><sub>SIGMOD 2025 Industrial Track (Companion proceedings).</sub>
 
 **VLDB 2025**
 
@@ -553,6 +565,7 @@ _Benchmark suites and frameworks, and experimental evaluations that compare exis
 **VLDB 2025**
 
 - **BigVectorBench: Heterogeneous Data Embedding and Compound Queries are Essential in Evaluating Vector Databases**<br>Guoxin Kang, Zhongxin Ge, Jingpei Hu, Xueya Zhang, Lei Wang, Jianfeng Zhan [[paper]](https://www.vldb.org/pvldb/vol18/p1536-zhan.pdf) [[code]](https://github.com/BenchCouncil/BigVectorBench)
+- **Steiner-Hardness: A Query Hardness Measure for Graph-Based ANN Indexes**<br>Zeyu Wang, Qitong Wang, Xiaoxing Cheng, Peng Wang, Themis Palpanas, Wei Wang [[paper]](https://vldb.org/pvldb/vol17/p4668-wang.pdf) [[arXiv]](https://arxiv.org/abs/2408.13899) [[code]](https://github.com/DSM-fudan/Steiner-hardness) `graph` `hardness`<br><sub>PVLDB 17(13), presented at VLDB 2025.</sub>
 
 #### Workload Characterization
 
@@ -577,6 +590,10 @@ _In-depth analyses of where time, I/O and memory go; design-space explorations; 
 
 _Surveys and tutorials._
 
+
+**SIGMOD 2026**
+
+- **Vector Search for the Future: From Memory-Resident, Static Heterogeneous Storage, to Cloud-Native Architectures** *(accepted, to appear)*<br>(see list) [[arXiv]](https://arxiv.org/abs/2601.01937) `disk` `cloud`<br><sub>Survey/tutorial; venue as listed by awesome-olap-paper, not yet confirmed.</sub>
 
 **VLDB 2026**
 

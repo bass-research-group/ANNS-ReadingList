@@ -123,6 +123,26 @@
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
 
+- title: 'Alloy: Fault-Tolerant ANN Search at Near-Zero Storage Overhead via Redundancy Unification'
+  authors: [(authors to be filled in)]
+  venue: VLDB
+  year: 2027
+  category: distributed-system
+  tags: [fault-tolerance]
+  url: https://www.vldb.org/pvldb/vol20/p496-bi.pdf
+  note: Sub-topic guessed from the title; no abstract found yet.
+  source: pvldb
+
+- title: 'CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring'
+  authors: [Huijun Jin, Sanghyun Park]
+  venue: VLDB
+  year: 2027
+  category: indexing-algorithm
+  tags: [graph, ood, cache-aware]
+  url: https://www.vldb.org/pvldb/vol20/p438-jin.pdf
+  code: https://github.com/huijunjin/CAMP-HNSW
+  source: pvldb
+
 - title: Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects
   authors: [Hanxi Li, Jiale Lao, Zhengmao Ye, et al.]
   venue: VLDB
@@ -154,6 +174,17 @@
   status: accepted
   source: preprint
 
+- title: Federated Vector Retrieval across Heterogeneous VectorDBs
+  authors: [Mintaek Lim, Sieun Hyeon, Geon Choi, Jaeyoung Do]
+  venue: VLDB
+  year: 2027
+  category: other-system
+  tags: [embedding-models, federated]
+  url: https://www.vldb.org/pvldb/vol20/p912-lim.pdf
+  arxiv: https://arxiv.org/abs/2611.01514
+  code: https://github.com/AIDASLab/HVMap
+  source: pvldb
+
 - title: 'HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search'
   authors: [Fahong Zhang, Weijie Jin, Lixu Wang, et al.]
   venue: VLDB
@@ -161,6 +192,65 @@
   category: other-system
   tags: [privacy, mpc, graph]
   url: https://www.vldb.org/pvldb/vol20/p284-zhang.pdf
+  source: pvldb
+
+- title: 'NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search'
+  authors: [Jaeyong Song, Hongsun Jang, Changmin Shin, Seongyeon Park, Yong Jae Ryoo, Seo Jin Park, Jinho Lee]
+  venue: VLDB
+  year: 2027
+  category: out-of-core-system
+  tags: [disk, dynamic, graph]
+  url: https://www.vldb.org/pvldb/vol20/p481-song.pdf
+  arxiv: https://arxiv.org/abs/2605.11523
+  code: https://github.com/AIS-SNU/NAVIS
+  source: pvldb
+
+- title: 'PolyGraph: An Efficient Multi-Vector Index for Approximate Nearest-Neighbor Search on Multi-Vector Data'
+  authors: [Mengtong Xu, James Pan, Guoliang Li]
+  venue: VLDB
+  year: 2027
+  category: hybrid-algorithm
+  tags: [multi-vector, graph]
+  url: https://www.vldb.org/pvldb/vol20/p663-xu.pdf
+  source: pvldb
+
+- title: Prior-Free Indexing for Cross-Modal Vector Search
+  authors: [(authors to be filled in)]
+  venue: VLDB
+  year: 2027
+  category: hybrid-algorithm
+  tags: [cross-modal, ood]
+  url: https://www.vldb.org/pvldb/vol20/p581-xie.pdf
+  source: pvldb
+
+- title: 'SparsePath: Efficient Search and Updates for Distributed In-Memory Graph-Based ANNS'
+  authors: [Wonseok Oh, Woojin Seong, Youngsok Kim, Joonsung Kim]
+  venue: VLDB
+  year: 2027
+  category: distributed-system
+  tags: [rdma, dynamic, graph]
+  url: https://www.vldb.org/pvldb/vol20/p770-oh.pdf
+  code: https://github.com/CISA-SKKU/SparsePath
+  source: pvldb
+
+- title: 'StreamPLAID: Efficient Incremental Indexing via Monotonic Radius Hierarchical Partitioning for Multi-Vector Retrieval'
+  authors: [Chunming Ma, Xujia Li, Quanqing Xu, Chuanhui Yang, Lei Chen]
+  venue: VLDB
+  year: 2027
+  category: hybrid-algorithm
+  tags: [multi-vector, dynamic]
+  url: https://www.vldb.org/pvldb/vol20/p899-ma.pdf
+  code: https://github.com/Matthew202209/StreamPLAID
+  source: pvldb
+
+- title: 'VADER: Filtered Vector Search with Declarative Recall'
+  authors: [Manos Chatzakis, Duo Lu, Helena Caminal, Yannis Chronis, Fatma Özcan, Yannis Papakonstantinou, Timofey Asyrkin, Sebastian Infante Murguia, Itai Rosenblatt, Themis Palpanas]
+  venue: VLDB
+  year: 2027
+  category: search-optimization
+  tags: [filtered, early-termination]
+  url: https://www.vldb.org/pvldb/vol20/p927-chatzakis.pdf
+  arxiv: https://arxiv.org/abs/2609.38053
   source: pvldb
 
 - title: 'VectorMaton: Efficient Vector Search with Pattern Constraints via an Enhanced Suffix Automaton'

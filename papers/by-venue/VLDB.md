@@ -4,6 +4,14 @@ ANNS and vector search papers at VLDB, all years. Generated from [`data/papers/`
 
 ## VLDB 2027
 
+### ANNS Indexing Algorithms
+
+- **CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring**<br>Huijun Jin, Sanghyun Park [[paper]](https://www.vldb.org/pvldb/vol20/p438-jin.pdf) [[code]](https://github.com/huijunjin/CAMP-HNSW) `graph` `ood` `cache-aware`
+
+### ANNS Search Optimization & Tuning
+
+- **VADER: Filtered Vector Search with Declarative Recall**<br>Manos Chatzakis, Duo Lu, Helena Caminal, Yannis Chronis, Fatma Özcan, Yannis Papakonstantinou, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p927-chatzakis.pdf) [[arXiv]](https://arxiv.org/abs/2609.38053) `filtered` `early-termination`
+
 ### Filtered ANNS Algorithms
 
 - **VectorMaton: Efficient Vector Search with Pattern Constraints via an Enhanced Suffix Automaton** *(accepted, to appear)*<br>Haoxuan Xie, Siqiang Luo [[arXiv]](https://arxiv.org/abs/2603.01525) [[code]](https://github.com/ForwardStar/VectorMaton)
@@ -11,10 +19,23 @@ ANNS and vector search papers at VLDB, all years. Generated from [`data/papers/`
 ### Hybrid Search Algorithms
 
 - **CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale**<br>Shixin Wan, Guoyu Hu, Yifan Wu, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p95-wan.pdf) [[arXiv]](https://arxiv.org/abs/2610.11230) `graph` `cross-modal` `dynamic`
+- **PolyGraph: An Efficient Multi-Vector Index for Approximate Nearest-Neighbor Search on Multi-Vector Data**<br>Mengtong Xu, James Pan, Guoliang Li [[paper]](https://www.vldb.org/pvldb/vol20/p663-xu.pdf) `multi-vector` `graph`
+- **Prior-Free Indexing for Cross-Modal Vector Search**<br>(authors to be filled in) [[paper]](https://www.vldb.org/pvldb/vol20/p581-xie.pdf) `cross-modal` `ood`
+- **StreamPLAID: Efficient Incremental Indexing via Monotonic Radius Hierarchical Partitioning for Multi-Vector Retrieval**<br>Chunming Ma, Xujia Li, Quanqing Xu, Chuanhui Yang, Lei Chen [[paper]](https://www.vldb.org/pvldb/vol20/p899-ma.pdf) [[code]](https://github.com/Matthew202209/StreamPLAID) `multi-vector` `dynamic`
+
+### Out-of-Core ANNS Systems
+
+- **NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search**<br>Jaeyong Song, Hongsun Jang, Changmin Shin, Seongyeon Park, Yong Jae Ryoo, Seo Jin Park, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p481-song.pdf) [[arXiv]](https://arxiv.org/abs/2605.11523) [[code]](https://github.com/AIS-SNU/NAVIS) `disk` `dynamic` `graph`
+
+### Distributed ANNS Systems
+
+- **Alloy: Fault-Tolerant ANN Search at Near-Zero Storage Overhead via Redundancy Unification**<br>(authors to be filled in) [[paper]](https://www.vldb.org/pvldb/vol20/p496-bi.pdf) `fault-tolerance`<br><sub>Sub-topic guessed from the title; no abstract found yet.</sub>
+- **SparsePath: Efficient Search and Updates for Distributed In-Memory Graph-Based ANNS**<br>Wonseok Oh, Woojin Seong, Youngsok Kim, Joonsung Kim [[paper]](https://www.vldb.org/pvldb/vol20/p770-oh.pdf) [[code]](https://github.com/CISA-SKKU/SparsePath) `rdma` `dynamic` `graph`
 
 ### Vector Databases & Other Systems
 
 - **Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects**<br>Hanxi Li, Jiale Lao, Zhengmao Ye, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p31-li.pdf) [[arXiv]](https://arxiv.org/abs/2604.05480) [[code]](https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database) `security` `hubness`
+- **Federated Vector Retrieval across Heterogeneous VectorDBs**<br>Mintaek Lim, Sieun Hyeon, Geon Choi, Jaeyoung Do [[paper]](https://www.vldb.org/pvldb/vol20/p912-lim.pdf) [[arXiv]](https://arxiv.org/abs/2611.01514) [[code]](https://github.com/AIDASLab/HVMap) `embedding-models` `federated`
 - **HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search**<br>Fahong Zhang, Weijie Jin, Lixu Wang, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p284-zhang.pdf) `privacy` `mpc` `graph`
 
 ### Benchmarks

@@ -195,6 +195,17 @@
   code: https://github.com/gouyt13/SymphonyQG
   source: dblp
 
+- title: 'TigerVector: Supporting Vector Search in Graph Databases for Advanced RAGs'
+  authors: [Shige Liu, Zhifang Zeng, Li Chen, Adil Ainihaer, Arun Ramasami, Songting Chen, Yu Xu, Mingxi Wu, Jianguo Wang]
+  venue: SIGMOD
+  year: 2025
+  category: other-system
+  tags: [graph-dbms, filtered, rag]
+  url: https://doi.org/10.1145/3722212.3724456
+  arxiv: https://arxiv.org/abs/2501.11216
+  note: SIGMOD 2025 Industrial Track (Companion proceedings).
+  source: companion
+
 - title: 'Tribase: A Vector Data Query Engine for Reliable and Lossless Pruning Compression using Triangle Inequalities'
   authors: [Qian Xu, Juan Yang, Feng Zhang, Junda Pan, Kang Chen, Youren Shen, Amelie Chi Zhou, Xiaoyong Du]
   venue: SIGMOD

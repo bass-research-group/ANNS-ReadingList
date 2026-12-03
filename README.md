@@ -91,15 +91,15 @@ Pushing changes under `data/` to `main` also re-renders the pages automatically.
 ## Paper list
 
 <!-- BEGIN GENERATED -->
-**167** papers from 2025 on.
+**177** papers from 2025 on.
 
 | Venue | 2025 | 2026 | 2027 | Total |
 |---|---|---|---|---|
 | [SOSP](papers/by-venue/SOSP.md) | — | — | — | 0 |
 | [OSDI](papers/by-venue/OSDI.md) | 3 | 2 | — | 5 |
 | [ASPLOS](papers/by-venue/ASPLOS.md) | 1 | — | — | 1 |
-| [SIGMOD](papers/by-venue/SIGMOD.md) | 16 | 43 | 12 | 71 |
-| [VLDB](papers/by-venue/VLDB.md) | 26 | 33 | 5 | 64 |
+| [SIGMOD](papers/by-venue/SIGMOD.md) | 17 | 43 | 12 | 72 |
+| [VLDB](papers/by-venue/VLDB.md) | 26 | 33 | 14 | 73 |
 | [MLSys](papers/by-venue/MLSys.md) | — | 3 | — | 3 |
 | [ISCA](papers/by-venue/ISCA.md) | 7 | 1 | — | 8 |
 | [MICRO](papers/by-venue/MICRO.md) | 2 | 5 | — | 7 |
@@ -109,14 +109,14 @@ Pushing changes under `data/` to `main` also re-renders the pages automatically.
 
 | Sub-topic | 2025 | 2026 | 2027 | Total |
 |---|---|---|---|---|
-| [Algorithms: ANNS Indexing Algorithms](#anns-indexing-algorithms) | 13 | 17 | 3 | 33 |
-| [Algorithms: ANNS Search Optimization & Tuning](#anns-search-optimization--tuning) | 2 | 11 | 1 | 14 |
+| [Algorithms: ANNS Indexing Algorithms](#anns-indexing-algorithms) | 13 | 17 | 4 | 34 |
+| [Algorithms: ANNS Search Optimization & Tuning](#anns-search-optimization--tuning) | 2 | 11 | 2 | 15 |
 | [Algorithms: Filtered ANNS Algorithms](#filtered-anns-algorithms) | 8 | 10 | 3 | 21 |
-| [Algorithms: Hybrid Search Algorithms](#hybrid-search-algorithms) | 1 | 1 | 1 | 3 |
+| [Algorithms: Hybrid Search Algorithms](#hybrid-search-algorithms) | 1 | 1 | 4 | 6 |
 | [Systems: GPU-Accelerated ANNS Systems](#gpu-accelerated-anns-systems) | 0 | 14 | 1 | 15 |
-| [Systems: Out-of-Core ANNS Systems](#out-of-core-anns-systems) | 3 | 4 | 0 | 7 |
-| [Systems: Distributed ANNS Systems](#distributed-anns-systems) | 4 | 4 | 1 | 9 |
-| [Systems: Vector Databases & Other Systems](#vector-databases--other-systems) | 12 | 9 | 6 | 27 |
+| [Systems: Out-of-Core ANNS Systems](#out-of-core-anns-systems) | 3 | 4 | 1 | 8 |
+| [Systems: Distributed ANNS Systems](#distributed-anns-systems) | 4 | 4 | 3 | 11 |
+| [Systems: Vector Databases & Other Systems](#vector-databases--other-systems) | 13 | 9 | 7 | 29 |
 | [Architecture: FPGA & In-storage Acceleration](#fpga--in-storage-acceleration) | 4 | 3 | 0 | 7 |
 | [Architecture: Domain-specific Accelerators](#domain-specific-accelerators) | 9 | 3 | 0 | 12 |
 | [Experiments & Analysis: Benchmarks](#benchmarks) | 2 | 9 | 1 | 12 |
@@ -135,6 +135,10 @@ _Index structures (graph, IVF/clustering, tree, hashing), quantization, index co
 - **Hardware-Optimized Quantized Graphs for Fast Similarity Search** *(accepted, to appear)*<br>Xiao Luo, John Paparrizos `graph` `quantization`<br><sub>SIGMOD 2027 round 2 (official accepted-papers page).</sub>
 - **RaP: A Redirect-and-Patch Framework for Efficient Dynamic Updates in Graph-Based ANN Indexes** *(accepted, to appear)*<br>Zhoujin Tian, Xi Zhao, Yao Tian, Zhengjun Huang, Xiaofang Zhou `graph` `dynamic`<br><sub>SIGMOD 2027 round 2 (official accepted-papers page).</sub>
 - **Reverse Neighbor Sliding and Order Selection for Efficient Multi-Proximity Graph Merging** *(accepted, to appear)*<br>Liuchang Jing, Mingyu Yang, Lei Li, Jianbin Qin, Wei Wang [[arXiv]](https://arxiv.org/abs/2602.17099) [[code]](https://github.com/JingLiuchang/hnsw-merge) `graph` `merging`<br><sub>SIGMOD 2027 round 2 (official accepted-papers page).</sub>
+
+**VLDB 2027**
+
+- **CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring**<br>Huijun Jin, Sanghyun Park [[paper]](https://www.vldb.org/pvldb/vol20/p438-jin.pdf) [[code]](https://github.com/huijunjin/CAMP-HNSW) `graph` `ood` `cache-aware`
 
 **SIGMOD 2026**
 
@@ -189,6 +193,10 @@ _Query-time techniques that leave the index unchanged, such as early termination
 **SIGMOD 2027**
 
 - **Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning** *(accepted, to appear)*<br>Geon Choi, Hoeun Lee, Jaeyoung Do [[arXiv]](https://arxiv.org/abs/2607.04630) [[code]](https://github.com/AIDASLab/CHAT) `graph` `tuning`<br><sub>SIGMOD 2027 round 1 (official accepted-papers page).</sub>
+
+**VLDB 2027**
+
+- **VADER: Filtered Vector Search with Declarative Recall**<br>Manos Chatzakis, Duo Lu, Helena Caminal, Yannis Chronis, Fatma Özcan, Yannis Papakonstantinou, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p927-chatzakis.pdf) [[arXiv]](https://arxiv.org/abs/2609.38053) `filtered` `early-termination`
 
 **SIGMOD 2026**
 
@@ -267,6 +275,9 @@ _Search that combines vectors with other modalities or representations, such as 
 **VLDB 2027**
 
 - **CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale**<br>Shixin Wan, Guoyu Hu, Yifan Wu, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p95-wan.pdf) [[arXiv]](https://arxiv.org/abs/2610.11230) `graph` `cross-modal` `dynamic`
+- **PolyGraph: An Efficient Multi-Vector Index for Approximate Nearest-Neighbor Search on Multi-Vector Data**<br>Mengtong Xu, James Pan, Guoliang Li [[paper]](https://www.vldb.org/pvldb/vol20/p663-xu.pdf) `multi-vector` `graph`
+- **Prior-Free Indexing for Cross-Modal Vector Search**<br>(authors to be filled in) [[paper]](https://www.vldb.org/pvldb/vol20/p581-xie.pdf) `cross-modal` `ood`
+- **StreamPLAID: Efficient Incremental Indexing via Monotonic Radius Hierarchical Partitioning for Multi-Vector Retrieval**<br>Chunming Ma, Xujia Li, Quanqing Xu, Chuanhui Yang, Lei Chen [[paper]](https://www.vldb.org/pvldb/vol20/p899-ma.pdf) [[code]](https://github.com/Matthew202209/StreamPLAID) `multi-vector` `dynamic`
 
 **SIGMOD 2026**
 
@@ -327,6 +338,10 @@ _Vector search systems built on GPUs, including CPU-GPU co-processing._
 _Indexes larger than DRAM, kept on SSD or disk, or spread across tiered or disaggregated memory._
 
 
+**VLDB 2027**
+
+- **NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search**<br>Jaeyong Song, Hongsun Jang, Changmin Shin, Seongyeon Park, Yong Jae Ryoo, Seo Jin Park, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p481-song.pdf) [[arXiv]](https://arxiv.org/abs/2605.11523) [[code]](https://github.com/AIS-SNU/NAVIS) `disk` `dynamic` `graph`
+
 **OSDI 2026**
 
 - **The Clustering Strikes Back: Building Cost-Effective and High-Performance ANNS at Scale with Helmsman (Operational Systems)**<br>Yuchen Huang, Baiteng Ma, Yiping Sun, Yang Shi, Xiao Chen, Xiaocheng Zhong, et al. [[paper]](https://www.usenix.org/conference/osdi26/presentation/huang-yuchen) [[pdf]](https://www.usenix.org/system/files/osdi26-huang-yuchen.pdf) [[code]](https://github.com/Red-EAD/helmsman) `partition` `disk`
@@ -354,6 +369,11 @@ _Multi-node, RDMA, federated and scale-out vector search._
 **SIGMOD 2027**
 
 - **TITAN: A High-Throughput Distributed System for Approximate Nearest Neighbor Search on Large-scale Datasets** *(accepted, to appear)*<br>Ziyi Li, Angjun Lin, Yuhao Lin, Quanqing Xu, Ruixuan Zhang, Yuanyuan Zhu, et al.<br><sub>SIGMOD 2027 round 2 (official accepted-papers page).</sub>
+
+**VLDB 2027**
+
+- **Alloy: Fault-Tolerant ANN Search at Near-Zero Storage Overhead via Redundancy Unification**<br>(authors to be filled in) [[paper]](https://www.vldb.org/pvldb/vol20/p496-bi.pdf) `fault-tolerance`<br><sub>Sub-topic guessed from the title; no abstract found yet.</sub>
+- **SparsePath: Efficient Search and Updates for Distributed In-Memory Graph-Based ANNS**<br>Wonseok Oh, Woojin Seong, Youngsok Kim, Joonsung Kim [[paper]](https://www.vldb.org/pvldb/vol20/p770-oh.pdf) [[code]](https://github.com/CISA-SKKU/SparsePath) `rdma` `dynamic` `graph`
 
 **SIGMOD 2026**
 
@@ -390,6 +410,7 @@ _Vector databases and DBMS integration, CPU-efficient engines, privacy and secur
 **VLDB 2027**
 
 - **Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects**<br>Hanxi Li, Jiale Lao, Zhengmao Ye, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p31-li.pdf) [[arXiv]](https://arxiv.org/abs/2604.05480) [[code]](https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database) `security` `hubness`
+- **Federated Vector Retrieval across Heterogeneous VectorDBs**<br>Mintaek Lim, Sieun Hyeon, Geon Choi, Jaeyoung Do [[paper]](https://www.vldb.org/pvldb/vol20/p912-lim.pdf) [[arXiv]](https://arxiv.org/abs/2611.01514) [[code]](https://github.com/AIDASLab/HVMap) `embedding-models` `federated`
 - **HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search**<br>Fahong Zhang, Weijie Jin, Lixu Wang, et al. [[paper]](https://www.vldb.org/pvldb/vol20/p284-zhang.pdf) `privacy` `mpc` `graph`
 
 **SIGMOD 2026**
@@ -420,6 +441,7 @@ _Vector databases and DBMS integration, CPU-efficient engines, privacy and secur
 - **Accelerating Graph Indexing for ANNS on Modern CPUs**<br>Mengzhao Wang, Haotian Wu, Xiangyu Ke, Yunjun Gao, Yifan Zhu, Wenchao Zhou [[paper]](https://doi.org/10.1145/3725260) [[arXiv]](https://arxiv.org/abs/2502.18113) [[code]](https://github.com/ZJU-DAILY/HNSW-Flash) `graph` `cpu`
 - **PDX: A Data Layout for Vector Similarity Search**<br>Leonardo Kuffó, Elena Krippner, Peter Boncz [[paper]](https://doi.org/10.1145/3725333) [[arXiv]](https://arxiv.org/abs/2503.04422) [[code]](https://github.com/cwida/PDX) `layout`
 - **PQCache: Product Quantization-based KVCache for Long Context LLM Inference**<br>Hailin Zhang, Xiaodong Ji, Yilin Chen, Fangcheng Fu, Xupeng Miao, Xiaonan Nie, et al. [[paper]](https://doi.org/10.1145/3725338) [[arXiv]](https://arxiv.org/abs/2407.12820) [[code]](https://github.com/HugoZHL/PQCache) `kvcache` `quantization`
+- **TigerVector: Supporting Vector Search in Graph Databases for Advanced RAGs**<br>Shige Liu, Zhifang Zeng, Li Chen, Adil Ainihaer, Arun Ramasami, Songting Chen, et al. [[paper]](https://doi.org/10.1145/3722212.3724456) [[arXiv]](https://arxiv.org/abs/2501.11216) `graph-dbms` `filtered` `rag`<br><sub>SIGMOD 2025 Industrial Track (Companion proceedings).</sub>
 - **Tribase: A Vector Data Query Engine for Reliable and Lossless Pruning Compression using Triangle Inequalities**<br>Qian Xu, Juan Yang, Feng Zhang, Junda Pan, Kang Chen, Youren Shen, et al. [[paper]](https://doi.org/10.1145/3709743) [[code]](https://github.com/xuqianmamba/Tribase)
 
 **VLDB 2025**

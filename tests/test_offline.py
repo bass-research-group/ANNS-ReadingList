@@ -147,3 +147,33 @@ def test_official_page_micro_program():
     assert amg[4:7] == ["Sungju Kim", "Hyunkyun Shin", "Daehoon Kim"] and len(amg) == 8
     assert recs[-1]["authors"][-1] == "Mingu Kang"  # nested parentheses in the affiliation
     assert update.expand("https://www.microarch.org/micro{year-1967}/program/", 2026).endswith("micro59/program/")
+
+
+def test_official_page_html_with_wrapped_titles():
+    """Regression for the 2026-12-03 run: wrapped titles, entities and non-papers on a real HTML page."""
+    recs = update.parse_official_page((FIX / "sigmod-papers-wrapped.html").read_text(), "SIGMOD", 2026, CFG)
+    titles = [r["title"] for r in recs]
+    assert titles == [
+        "Through the Lens of Hubness: A Revisit on Graph-Based Approximate Nearest Neighbor Search: "
+        "[Experiments & Analysis]",
+        "FlashANNS: GPU-Driven Asynchronous I/O Pipelining for Eliminating Storage-Compute Bottlenecks in "
+        "Billion-Scale Similarity Search",
+        "AMG: AMX–GPU Cooperative Acceleration of Billion-Scale ANNS via GEMM Reformulation",
+    ]
+    assert recs[0]["authors"] == ["Alice Smith", "Bob Jones"]
+    # every one of them is already in the list, so merging adds nothing
+    papers = load_papers()
+    before = len(papers)
+    added, _ = update.merge(papers, recs, CFG, log=lambda m: None)
+    assert not added and len(papers) == before
+
+
+def test_cut_off_titles_are_dropped_and_near_duplicates_matched():
+    page = "* CMANNS: GPU-Accelerated Graph Index Construction for ANNS via Compute–\nBob (U)\n"
+    assert update.parse_official_page(page, "SIGMOD", 2026, CFG) == []
+    papers = load_papers()
+    rec = {"title": "CMANNS: GPU-Accelerated Graph Index Construction for ANNS via Compute-Memory",
+           "authors": ["(see program)"], "venue": "SIGMOD", "year": 2026, "source": "program"}
+    added, _ = update.merge(papers, [rec], CFG, log=lambda m: None)
+    assert not added
+    assert update.NON_PAPER.search("Reproducibility Report for SC25 Paper DRIM-ANN")

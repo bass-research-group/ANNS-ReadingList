@@ -21,6 +21,7 @@ Papers are never removed.
 Usage: python3 scripts/update.py [--dry-run] [--skip csconf,dblp,arxiv,code]
 """
 import argparse
+import html as htmllib
 import json
 import os
 import re
@@ -52,7 +53,8 @@ SELECT ?paper ?title ?primary ?ord ?name WHERE {{
   OPTIONAL {{ ?paper dblp:hasSignature ?sig .
              ?sig dblp:signatureDblpName ?name ; dblp:signatureOrdinal ?ord . }}
 }} ORDER BY ?paper xsd:integer(?ord)"""
-NON_PAPER = re.compile(r"^(front matter|corrigend|errat|(demo|poster|abstract)\s*:)|PACMMOD,?\s*V\d+,\s*N\d+", re.I)
+NON_PAPER = re.compile(r"^(front matter|corrigend|errat|reproducibility report|(demo|poster|abstract)\s*:)"
+                       r"|PACMMOD,?\s*V\d+,\s*N\d+", re.I)
 ACCEPTED = re.compile(r"accepted|to appear|camera[- ]ready|published (in|at)|in proceedings", re.I)
 CODE_URL = re.compile(r"https?://(?:www\.)?(?:github\.com|gitlab\.com)/[\w.-]+/[\w.-]+", re.I)
 
@@ -91,7 +93,7 @@ def expand(key, year, vol=None):
 
 
 def clean_title(t):
-    return re.sub(r"\s+", " ", t).strip().rstrip(".").strip()
+    return re.sub(r"\s+", " ", htmllib.unescape(t)).strip().rstrip(".").strip()
 
 
 # ---------- sources ----------
@@ -159,10 +161,16 @@ def parse_official_page(html, venue, year, cfg):
     when it looks like one (commas, no keywords). Affiliations in parentheses are dropped.
     """
     from readinglist import relevance
-    html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
-    html = re.sub(r"(?i)<br\s*/?>|</(p|li|div|tr|td|h\d|strong|b|em|i|span)>", "\n", html)
-    text = re.sub(r"<[^>]+>", " ", html)
-    text = re.sub(r"&amp;", "&", re.sub(r"&nbsp;|&#160;", " ", text))
+    if re.search(r"<(html|body|div|ul|li|p|br|strong|b|td|span)\b", html, re.I):
+        html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+        # Newlines in HTML source are just line wrapping (SIGMOD's page wraps long titles),
+        # so collapse them first; only tags mark where a title or author list ends.
+        html = re.sub(r"\s+", " ", html)
+        html = re.sub(r"(?i)<br\s*/?>|</?(p|li|ul|ol|div|tr|td|h\d|strong|b)\b[^>]*>", "\n", html)
+        text = re.sub(r"<[^>]+>", " ", html)
+    else:  # plain text (e.g. a page pasted by hand): lines are already meaningful
+        text = html
+    text = htmllib.unescape(text).replace("\u00a0", " ")
     lines = [re.sub(r"^[*\u2022\-]\s+", "", re.sub(r"\s+", " ", l).strip()) for l in text.splitlines()]
     lines = [l for l in lines if l]
     out = []
@@ -171,6 +179,10 @@ def parse_official_page(html, venue, year, cfg):
             continue
         if line.endswith(".") or re.match(r"(Description|Abstract|Session)\b", line):  # prose, not a title
             continue
+        if NON_PAPER.search(line):
+            continue
+        if re.search(r"(?:[&:\[(\u2013\u2014-]|\b(?:of|for|and|the|with|via|in|on|to|a|an))$", line, re.I):
+            continue  # cut off mid-title: better to miss it than to add a fragment
         nxt = lines[i + 1] if i + 1 < len(lines) else ""
         authors = []
         if re.match(r"Authors?(?=[A-Z])", nxt):
@@ -201,7 +213,7 @@ def find_code(entry):
 
 
 def collect(cfg, years, fetcher, skip, log):
-    records = []
+    records, indexed = [], set()
     for venue, src in cfg["venues"].items():
         for year in years:
             got = []
@@ -222,13 +234,15 @@ def collect(cfg, years, fetcher, skip, log):
                         except Exception as e:
                             log(f"dblp {k}: {e}")
             log(f"{venue} {year}: {len(got)} papers indexed")
+            if got:
+                indexed.add((venue, year))
             records += got
     if "official" not in skip:
         for venue, src in cfg["venues"].items():
             for url_t in src.get("official", []):
                 for year in years:
-                    if year < current_year():
-                        continue
+                    if year < current_year() or (venue, year) in indexed:
+                        continue  # DBLP already has this edition, with clean metadata
                     url = expand(url_t.replace("{yy}", str(year)[2:]), year)
                     try:
                         html = fetcher.get(url, missing_ok=True)
@@ -266,6 +280,16 @@ def is_placeholder(authors):
                               or "see program" in a for a in authors)
 
 
+def near_duplicate(key, by_title):
+    """A known paper whose normalized title starts with this one, or the reverse."""
+    if len(key) < 25:
+        return None
+    for known, p in by_title.items():
+        if len(known) >= 25 and (known.startswith(key) or key.startswith(known)):
+            return p
+    return None
+
+
 def merge(papers, records, cfg, log):
     by_title = {norm_title(p["title"]): p for p in papers}
     by_arxiv = {p["arxiv"]: p for p in papers if p.get("arxiv")}
@@ -276,7 +300,8 @@ def merge(papers, records, cfg, log):
         if key in excluded or key in seen:
             continue
         seen.add(key)
-        p = by_title.get(key) or (by_arxiv.get(r.get("arxiv")) if r.get("arxiv") else None)
+        p = by_title.get(key) or (by_arxiv.get(r.get("arxiv")) if r.get("arxiv") else None) \
+            or near_duplicate(key, by_title)
         if p:
             enrich(p, r, log)
             continue

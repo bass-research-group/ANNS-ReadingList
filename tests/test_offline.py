@@ -212,3 +212,30 @@ def test_pvldb_volume_in_arxiv_comment_and_rollover_issue():
     assert not update.accepted_venue_year("PVLDB 19 (2026)", ["VLDB"], 2027, volume="20")
     text = (FIX / "sparql-journals-pvldb-pvldb19-trimmed.json").read_text()
     assert update.parse_sparql_toc(text, "VLDB", 2026, issues={"999"}) == []
+
+
+def test_news_auto_bullets_keep_hand_written_ones(tmp_path, monkeypatch):
+    import readinglist
+    news_file = tmp_path / "news.yaml"
+    news_file.write_text("- month: 2027-01\n  items:\n  - {type: highlight, text: hand-written}\n")
+    monkeypatch.setattr(readinglist, "NEWS", news_file)
+    added = [{"title": "TridentANN: Fast ANNS", "venue": "ISCA", "year": 2026, "category": "indexing-algorithm"},
+             {"title": "Some Filtered Vector Search Paper", "venue": "SIGMOD", "year": 2027,
+              "category": "filtered-algorithm"},
+             {"title": "Plain Graph Index", "venue": "VLDB", "year": 2027, "category": "indexing-algorithm"}]
+    published = [{"title": "Black-Hole Attack: X", "venue": "VLDB", "year": 2027}]
+    update.add_news(added, published, CFG, month="2027-01")
+    items = readinglist.load_news()[0]["items"]
+    assert items[0] == {"type": "highlight", "text": "hand-written"}
+    types = [i["type"] for i in items[1:]]
+    assert types == ["new", "suggested", "suggested", "published"]  # the plain graph paper is not flagged
+    assert "3 new papers" in items[1]["text"] and all(i.get("auto") for i in items[1:])
+    update.add_news([], [], CFG, month="2027-02")  # nothing new: no empty month entry
+    assert [e["month"] for e in readinglist.load_news()] == ["2027-01"]
+
+
+def test_news_renders_newest_first():
+    news = [{"month": "2026-10", "items": [{"type": "launch", "text": "a"}]},
+            {"month": "2026-12", "items": [{"type": "new", "text": "b"}]}]
+    lines = build.news_lines(news)
+    assert lines[0].startswith("- 2026-12:") and lines[1].startswith("- 2026-10:")

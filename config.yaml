@@ -77,6 +77,16 @@ keywords:
     - semantic search
     - \bretriev
 
+# News section. Each update run adds bullets for new and newly published papers, and flags new papers
+# that match `highlight` as suggested reads. Bullets written by hand in data/news.yaml are never changed.
+news:
+  readme_months: 12          # months shown in the README; the full history is in NEWS.md
+  max_suggestions: 5         # suggested reads per run
+  highlight:
+    venues: [ISCA, MICRO, HPCA, ASPLOS]
+    categories: [fpga-in-storage, domain-specific-accelerator, filtered-algorithm]
+    keywords: ['filter', 'near-memory', 'near-data', 'in-storage', '\bPIM\b', '\bCXL\b', 'hardware']
+
 # Sub-topics. `group` is the top-level section; `rules` are title regexes that the auto-classifier
 # tries in order (first match wins). A rule is a regex, or {pattern, venues} to apply it only at some venues. Papers that match no
 # rule fall into `default_category`.

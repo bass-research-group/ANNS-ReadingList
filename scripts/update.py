@@ -33,8 +33,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from readinglist import (ROOT, classify, current_year, excluded_titles, load_config, load_papers,
-                         norm_title, relevance, save_papers)
+from readinglist import (ROOT, classify, current_year, excluded_titles, load_config, load_news, load_papers,
+                         norm_title, relevance, save_news, save_papers)
 
 CSCONF = "https://raw.githubusercontent.com/RealZST/csconf-papers/main/data"
 SPARQL = "https://sparql.dblp.org/sparql"
@@ -397,7 +397,7 @@ def near_duplicate(key, by_title, fuzzy=False):
     return None
 
 
-def merge(papers, records, cfg, log):
+def merge(papers, records, cfg, log, events=None):
     by_title = {k: p for p in papers for k in title_keys(p["title"])}
     by_head = {head_key(p["title"], p["venue"], p["year"]): p for p in papers}
     by_head.pop(None, None)
@@ -416,12 +416,14 @@ def merge(papers, records, cfg, log):
         if not p and rel:  # only titles we would add are worth the slower fuzzy comparison
             p = near_duplicate(key, by_title, fuzzy=True)
         if p:
-            enrich(p, r, log)
+            if enrich(p, r, log) and events is not None:
+                events.setdefault("published", []).append(p)
             continue
         if rel == "strong":
             new = {k: v for k, v in r.items() if v}
             new["category"] = classify(r["title"], r["venue"], cfg)
             new["auto"] = True
+            new["added"] = this_month()
             papers.append(new)
             by_title.update({k: new for k in title_keys(new["title"])})
             added.append(new)
@@ -432,7 +434,10 @@ def merge(papers, records, cfg, log):
 
 
 def enrich(p, r, log):
+    """Fill in missing metadata. Returns True if an accepted paper just became published."""
+    promoted = False
     if r["source"] == "dblp" and p.get("status") == "accepted":
+        promoted = True
         log(f"now published: {p['title']} ({r['venue']} {r['year']})")
         p.pop("status")
         p["source"] = "dblp"
@@ -445,6 +450,65 @@ def enrich(p, r, log):
     for k in ("url", "pdf", "arxiv", "code"):
         if r.get(k) and not p.get(k):
             p[k] = r[k]
+    return promoted
+
+
+def this_month():
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m")
+
+
+def short_name(title):
+    head = title.split(":", 1)[0]
+    return head if ":" in title and len(head) <= 30 else " ".join(title.split()[:6]) + "\u2026"
+
+
+def highlight_reason(p, cfg):
+    """Why a new paper deserves a closer read, from `news.highlight` in config.yaml (None if not)."""
+    rules = cfg.get("news", {}).get("highlight", {})
+    why = []
+    if p["venue"] in rules.get("venues", []):
+        why.append(f"{p['venue']} paper")
+    if p["category"] in rules.get("categories", []):
+        why.append(cfg["categories"][p["category"]]["name"])
+    for kw in rules.get("keywords", []):
+        if re.search(kw, p["title"], re.I):
+            why.append(f"mentions '{kw}'")
+            break
+    return ", ".join(why) or None
+
+
+def add_news(added, published, cfg, month=None):
+    """Append this run's automatic bullets to the month's news entry; hand-written bullets are kept."""
+    if not added and not published:
+        return
+    month = month or this_month()
+    news = load_news()
+    entry = next((e for e in news if e["month"] == month), None)
+    if entry is None:
+        entry = {"month": month, "items": []}
+        news.append(entry)
+    items = entry["items"]
+    if added:
+        venues = {}
+        for p in added:
+            venues[f"{p['venue']} {p['year']}"] = venues.get(f"{p['venue']} {p['year']}", 0) + 1
+        by = ", ".join(f"{n} {v}" for v, n in sorted(venues.items(), key=lambda kv: -kv[1]))
+        names = ", ".join(short_name(p["title"]) for p in added[:10]) + (", \u2026" if len(added) > 10 else "")
+        items.append({"type": "new", "auto": True,
+                      "text": f"{len(added)} new paper{'s' if len(added) > 1 else ''} ({by}): {names}. "
+                              "Sub-topics were guessed automatically; see entries marked *auto-added*."})
+        cap = cfg.get("news", {}).get("max_suggestions", 5)
+        flagged = [(p, highlight_reason(p, cfg)) for p in added]
+        for p, why in [f for f in flagged if f[1]][:cap]:
+            items.append({"type": "suggested", "auto": True,
+                          "text": f"Suggested read: **{p['title']}** [{p['venue']} {p['year']}] ({why})."})
+    if published:
+        items.append({"type": "published", "auto": True,
+                      "text": "Now published (was *accepted, to appear*): "
+                              + ", ".join(f"{short_name(p['title'])} [{p['venue']} {p['year']}]" for p in published)
+                              + "."})
+    save_news(news)
 
 
 def add_code_links(papers, fetcher, log):
@@ -495,13 +559,15 @@ def main():
     papers = load_papers()
     before = len(papers)
     records = collect(cfg, years, fetcher, skip, log)
-    added, candidates = merge(papers, records, cfg, log)
+    events = {}
+    added, candidates = merge(papers, records, cfg, log, events)
     if "code" not in skip:
         add_code_links(papers, fetcher, log)
     log(f"{before} -> {len(papers)} papers; {len(added)} added; {len(candidates)} weak candidates")
     if not args.dry_run:
         save_papers(papers)
         write_candidates(candidates, years)
+        add_news(added, events.get("published", []), cfg)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as f:

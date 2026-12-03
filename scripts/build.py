@@ -9,8 +9,10 @@ Usage: python3 scripts/build.py [--year YYYY]   (--year overrides "now", for tes
 import argparse
 import collections
 
-from readinglist import ROOT, current_year, load_config, load_papers
+from readinglist import NEWS_ICONS, ROOT, current_year, load_config, load_news, load_papers
 
+NEWS_START = "<!-- BEGIN NEWS -->"
+NEWS_END = "<!-- END NEWS -->"
 START = "<!-- BEGIN GENERATED -->"
 END = "<!-- END GENERATED -->"
 
@@ -139,6 +141,37 @@ def archive_pages(papers, cfg, archived):
         (d / f"{y}.md").write_text("\n".join(out).rstrip() + "\n")
 
 
+def news_lines(news, months=None):
+    out = []
+    for e in sorted(news, key=lambda e: e["month"], reverse=True)[:months]:
+        for item in e["items"]:
+            out.append(f"- {e['month']}: {NEWS_ICONS.get(item['type'], '-')} {item['text']}")
+    return out
+
+
+def render_news(news, cfg):
+    """README news (latest months) and NEWS.md (everything)."""
+    legend = ("<sub>\U0001F525 new papers \u00b7 \u2B50 highlight \u00b7 \U0001F4A1 suggested read (flagged "
+              "automatically) \u00b7 \U0001F4C4 now published \u00b7 \U0001F9ED structure \u00b7 "
+              "\U0001F527 sources/automation \u00b7 \U0001F4C8 trend</sub>")
+    months = cfg.get("news", {}).get("readme_months", 12)
+    lines = news_lines(news, months) or ["_No news yet._"]
+    if len(news) > months:
+        lines.append("- Older news: [NEWS.md](NEWS.md)")
+    (ROOT / "NEWS.md").write_text("# News\n\nAll updates to this reading list, newest first. Generated from "
+                                  "[`data/news.yaml`](data/news.yaml).\n\n" + legend + "\n\n"
+                                  + "\n".join(news_lines(news) or ["_No news yet._"]) + "\n")
+    return "## News\n\n" + legend + "\n\n" + "\n".join(lines)
+
+
+def replace_block(text, start, end, body):
+    head, sep, rest = text.partition(start)
+    if not sep:
+        raise SystemExit(f"README.md is missing the {start} marker")
+    _, _, tail = rest.partition(end)
+    return f"{head}{start}\n{body}\n{end}{tail}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=current_year())
@@ -160,9 +193,9 @@ def main():
         tables(recent, cfg, years, archived),
         listing(recent, cfg, heading="###"),
     ])
-    head, _, rest = text.partition(START)
-    _, _, tail = rest.partition(END)
-    readme.write_text(f"{head}{START}\n{body}\n{END}{tail}")
+    text = replace_block(text, START, END, body)
+    text = replace_block(text, NEWS_START, NEWS_END, render_news(load_news(), cfg))
+    readme.write_text(text)
 
 
 if __name__ == "__main__":

@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A -- data papers README.md
+          git add -A -- data papers README.md NEWS.md
           if [ -d archive ]; then git add -A -- archive; fi  # created once a year is archived
           git diff --staged --quiet || git commit -m "Update reading list $(date -u +%Y-%m-%d)"
           git push

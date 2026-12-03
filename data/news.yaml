@@ -15,6 +15,8 @@
     text: '**NAVIS** [VLDB 2027]. Concurrent search and update on an SSD-resident graph, cutting the per-insert "position-seeking" traversal. Dynamic updates are still unsupported by every hardware accelerator in this list.'
   - type: trend
     text: Multi-vector and cross-modal retrieval is growing (GEM, VecFlow-Chamfer, PolyGraph, StreamPLAID, CORAL, Prior-Free). Hybrid Search Algorithms grew from 3 to 6 papers; it may deserve its own sub-topic if the trend continues.
+  - type: structure
+    text: Added a Quick Index, New badges for papers from the latest update, and cross-listing. A paper that spans two sub-topics is listed once and pointed to from the other.
   - type: sources
     text: Fixed the monthly update workflow, which had failed since October. New sources added, the PVLDB volume page, the previous PVLDB volume's last issue, and two community lists (awesome-olap-paper, awesome-vector-ANN-search-papers). Title variants across sources are now matched.
 - month: 2026-10

@@ -3,11 +3,13 @@
   venue: SIGMOD
   year: 2027
   category: gpu-system
+  also: [hybrid-algorithm]
   tags: [graph, hybrid]
   arxiv: https://arxiv.org/abs/2511.00855
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: 'Amora: Communication-Efficient Private Approximate Nearest Neighbors Search'
   authors: [Qiuhao Wang, Zuowei Chen, Xu Yang, Saiyu Qi, Yong Qi]
@@ -19,6 +21,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: Catching Inconsistencies in Vector Similarity Retrieval
   authors: [Zixiao Huang, Ruochun Jin, Haotian Wang, Meng Zhang, Yuhua Tang]
@@ -29,6 +32,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: Dynamic Graph Indexing for Label-Filtered Approximate Nearest Neighbor Search
   authors: [Mengxu Jiang, Zhi Yang, Fangyuan Zhang, Yin Yang, Sibo Wang]
@@ -39,6 +43,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning
   authors: [Geon Choi, Hoeun Lee, Jaeyoung Do]
@@ -51,6 +56,7 @@
   status: accepted
   note: SIGMOD 2027 round 1 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: Fast Label-Filtering Approximate Nearest Neighbor Search via Progressive Label Set Stratification
   authors: [Ziqi Wang, Jingzhe Zhang, Shuo Shen, Wei Hu]
@@ -61,6 +67,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: Hardware-Optimized Quantized Graphs for Fast Similarity Search
   authors: [Xiao Luo, John Paparrizos]
@@ -71,6 +78,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: 'Metric Algebra: Embedding-Independence in Vector Databases'
   authors: [Tianjian Yang, Yang Cao, Beining Yang, Ziying Chen, Tiejun Ma]
@@ -81,6 +89,7 @@
   status: accepted
   note: SIGMOD 2027 round 1 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: 'Phantom Neighbors: Information Leakage and Its Prevention in Access-Controlled Vector Databases'
   authors: [Yizheng Zhao]
@@ -91,6 +100,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: 'RaP: A Redirect-and-Patch Framework for Efficient Dynamic Updates in Graph-Based ANN Indexes'
   authors: [Zhoujin Tian, Xi Zhao, Yao Tian, Zhengjun Huang, Xiaofang Zhou]
@@ -101,6 +111,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: Reverse Neighbor Sliding and Order Selection for Efficient Multi-Proximity Graph Merging
   authors: [Liuchang Jing, Mingyu Yang, Lei Li, Jianbin Qin, Wei Wang]
@@ -113,6 +124,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: preprint
+  added: 2026-10
 
 - title: 'TITAN: A High-Throughput Distributed System for Approximate Nearest Neighbor Search on Large-scale Datasets'
   authors: [Ziyi Li, Angjun Lin, Yuhao Lin, Quanqing Xu, Ruixuan Zhang, Yuanyuan Zhu, Jiawei Jiang, Xiao Yan]
@@ -122,6 +134,7 @@
   status: accepted
   note: SIGMOD 2027 round 2 (official accepted-papers page).
   source: program
+  added: 2026-10
 
 - title: 'Alloy: Fault-Tolerant ANN Search at Near-Zero Storage Overhead via Redundancy Unification'
   authors: [(authors to be filled in)]
@@ -132,6 +145,7 @@
   url: https://www.vldb.org/pvldb/vol20/p496-bi.pdf
   note: Sub-topic guessed from the title; no abstract found yet.
   source: pvldb
+  added: 2026-12
 
 - title: 'CAMP-HNSW: Hardware-Topological Co-Design for OOD-Robust ANNS via Cache Alignment and Targeted Rewiring'
   authors: [Huijun Jin, Sanghyun Park]
@@ -142,6 +156,7 @@
   url: https://www.vldb.org/pvldb/vol20/p438-jin.pdf
   code: https://github.com/huijunjin/CAMP-HNSW
   source: pvldb
+  added: 2026-12
 
 - title: Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects
   authors: [Hanxi Li, Jiale Lao, Zhengmao Ye, et al.]
@@ -153,6 +168,7 @@
   arxiv: https://arxiv.org/abs/2604.05480
   code: https://github.com/hanxi19/Black_Hole_Attack_for_Vector_Database
   source: pvldb
+  added: 2026-10
 
 - title: 'CORAL: Cross-modal Vector Retrieval via Incremental Graph Construction at Scale'
   authors: [Shixin Wan, Guoyu Hu, Yifan Wu, et al.]
@@ -163,16 +179,19 @@
   url: https://www.vldb.org/pvldb/vol20/p95-wan.pdf
   arxiv: https://arxiv.org/abs/2610.11230
   source: pvldb
+  added: 2026-10
 
 - title: 'DiskVecLab: A Deployment-Realistic Evaluation Framework for Disk-Based Vector Search'
   authors: [Yuxiang Wang, Yongxin Tong, Shuyuan Li, et al.]
   venue: VLDB
   year: 2027
   category: benchmark
+  also: [out-of-core-system]
   tags: [disk]
   code: https://github.com/alibaba/DiskVecLab
   status: accepted
   source: preprint
+  added: 2026-10
 
 - title: Federated Vector Retrieval across Heterogeneous VectorDBs
   authors: [Mintaek Lim, Sieun Hyeon, Geon Choi, Jaeyoung Do]
@@ -184,6 +203,7 @@
   arxiv: https://arxiv.org/abs/2611.01514
   code: https://github.com/AIDASLab/HVMap
   source: pvldb
+  added: 2026-12
 
 - title: 'HNSecW: A Logarithmic-Time MPC Protocol for Approximate Nearest Neighbor Search'
   authors: [Fahong Zhang, Weijie Jin, Lixu Wang, et al.]
@@ -193,6 +213,7 @@
   tags: [privacy, mpc, graph]
   url: https://www.vldb.org/pvldb/vol20/p284-zhang.pdf
   source: pvldb
+  added: 2026-10
 
 - title: 'MERIT: Efficient In-Place Deletion for Dynamic Graph-Based Approximate Nearest Neighbor Indexes'
   authors: [Wu et al.]
@@ -204,6 +225,7 @@
   status: accepted
   note: VLDB 2027 per awesome-vector-ANN-search-papers; not yet confirmed.
   source: community-list
+  added: 2026-12
 
 - title: 'NAVIS: Concurrent Search and Update with Low Position-Seeking Overhead in On-SSD Graph-Based Vector Search'
   authors: [Jaeyong Song, Hongsun Jang, Changmin Shin, Seongyeon Park, Yong Jae Ryoo, Seo Jin Park, Jinho Lee]
@@ -215,6 +237,7 @@
   arxiv: https://arxiv.org/abs/2605.11523
   code: https://github.com/AIS-SNU/NAVIS
   source: pvldb
+  added: 2026-12
 
 - title: 'PolyGraph: An Efficient Multi-Vector Index for Approximate Nearest-Neighbor Search on Multi-Vector Data'
   authors: [Mengtong Xu, James Pan, Guoliang Li]
@@ -224,6 +247,7 @@
   tags: [multi-vector, graph]
   url: https://www.vldb.org/pvldb/vol20/p663-xu.pdf
   source: pvldb
+  added: 2026-12
 
 - title: Prior-Free Indexing for Cross-Modal Vector Search
   authors: [(authors to be filled in)]
@@ -233,6 +257,7 @@
   tags: [cross-modal, ood]
   url: https://www.vldb.org/pvldb/vol20/p581-xie.pdf
   source: pvldb
+  added: 2026-12
 
 - title: 'SparsePath: Efficient Search and Updates for Distributed In-Memory Graph-Based ANNS'
   authors: [Wonseok Oh, Woojin Seong, Youngsok Kim, Joonsung Kim]
@@ -243,6 +268,7 @@
   url: https://www.vldb.org/pvldb/vol20/p770-oh.pdf
   code: https://github.com/CISA-SKKU/SparsePath
   source: pvldb
+  added: 2026-12
 
 - title: 'StreamPLAID: Efficient Incremental Indexing via Monotonic Radius Hierarchical Partitioning for Multi-Vector Retrieval'
   authors: [Chunming Ma, Xujia Li, Quanqing Xu, Chuanhui Yang, Lei Chen]
@@ -253,16 +279,19 @@
   url: https://www.vldb.org/pvldb/vol20/p899-ma.pdf
   code: https://github.com/Matthew202209/StreamPLAID
   source: pvldb
+  added: 2026-12
 
 - title: 'VADER: Filtered Vector Search with Declarative Recall'
   authors: [Manos Chatzakis, Duo Lu, Helena Caminal, Yannis Chronis, Fatma Özcan, Yannis Papakonstantinou, Timofey Asyrkin, Sebastian Infante Murguia, Itai Rosenblatt, Themis Palpanas]
   venue: VLDB
   year: 2027
   category: search-optimization
+  also: [filtered-algorithm]
   tags: [filtered, early-termination]
   url: https://www.vldb.org/pvldb/vol20/p927-chatzakis.pdf
   arxiv: https://arxiv.org/abs/2609.38053
   source: pvldb
+  added: 2026-12
 
 - title: 'VectorMaton: Efficient Vector Search with Pattern Constraints via an Enhanced Suffix Automaton'
   authors: [Haoxuan Xie, Siqiang Luo]
@@ -273,3 +302,4 @@
   code: https://github.com/ForwardStar/VectorMaton
   status: accepted
   source: preprint
+  added: 2026-10

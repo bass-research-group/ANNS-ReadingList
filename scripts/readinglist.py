@@ -7,7 +7,7 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "papers"
-FIELDS = ["title", "authors", "venue", "year", "category", "tags", "url", "pdf", "arxiv", "code",
+FIELDS = ["title", "authors", "venue", "year", "category", "also", "tags", "url", "pdf", "arxiv", "code",
           "status", "auto", "note", "source", "added"]
 NEWS = ROOT / "data" / "news.yaml"
 NEWS_ICONS = {"new": "\U0001F525", "published": "\U0001F4C4", "highlight": "\u2B50", "suggested": "\U0001F4A1",

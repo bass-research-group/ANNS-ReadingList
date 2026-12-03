@@ -3,6 +3,8 @@
 
 topic: ANNS and vector search
 start_year: 2025
+# Papers added by the most recent `new_badge_updates` updates get a "New" badge.
+new_badge_updates: 1
 # The README lists the most recent `readme_years` years. Older years move to archive/<year>.md.
 readme_years: 2
 

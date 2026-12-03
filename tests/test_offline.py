@@ -239,3 +239,20 @@ def test_news_renders_newest_first():
             {"month": "2026-12", "items": [{"type": "new", "text": "b"}]}]
     lines = build.news_lines(news)
     assert lines[0].startswith("- 2026-12:") and lines[1].startswith("- 2026-10:")
+
+
+def test_cross_listing_points_instead_of_duplicating():
+    papers = load_papers()
+    build.CATEGORY_NAMES.update({k: c["name"] for k, c in CFG["categories"].items()})
+    text = build.listing(papers, CFG)
+    vader = next(p for p in papers if p["title"].startswith("VADER"))
+    assert text.count(f"**{vader['title']}**") == 1           # one full entry, in the primary sub-topic
+    assert f"](#{build.paper_anchor(vader)})" in text         # plus a pointer from Filtered ANNS
+    assert "Also in: Filtered ANNS Algorithms" in text
+    assert build.short_label("VecBench: A Controllable Benchmark: [Experiments & Analysis]") == "VecBench"
+
+
+def test_new_badge_marks_latest_update_only():
+    papers = [{"added": "2026-10"}, {"added": "2026-12"}, {}]
+    assert build.new_months(papers, {"new_badge_updates": 1}) == {"2026-12"}
+    assert build.new_months(papers, {"new_badge_updates": 2}) == {"2026-12", "2026-10"}

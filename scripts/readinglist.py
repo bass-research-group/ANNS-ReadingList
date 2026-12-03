@@ -7,8 +7,11 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "papers"
-FIELDS = ["title", "authors", "venue", "year", "category", "tags", "url", "pdf", "arxiv", "code",
-          "status", "auto", "note", "source"]
+FIELDS = ["title", "authors", "venue", "year", "category", "also", "tags", "url", "pdf", "arxiv", "code",
+          "status", "auto", "note", "source", "added"]
+NEWS = ROOT / "data" / "news.yaml"
+NEWS_ICONS = {"new": "\U0001F525", "published": "\U0001F4C4", "highlight": "\u2B50", "suggested": "\U0001F4A1",
+              "structure": "\U0001F9ED", "sources": "\U0001F527", "launch": "\U0001F389", "trend": "\U0001F4C8"}
 
 
 def load_config():
@@ -88,3 +91,17 @@ def excluded_titles():
     path = ROOT / "data" / "excluded.txt"
     return {norm_title(line) for line in path.read_text().splitlines()
             if line.strip() and not line.startswith("#")}
+
+
+def load_news():
+    """News entries, newest month first: [{month: "2026-12", items: [{type, text, auto?}]}]."""
+    return yaml.safe_load(NEWS.read_text()) if NEWS.exists() else []
+
+
+def save_news(news):
+    news.sort(key=lambda e: e["month"], reverse=True)
+    header = ("# News shown in README.md (latest months) and NEWS.md (all). Newest month first.\n"
+              "# type: new | published | highlight | suggested | structure | sources | launch | trend\n"
+              "# Bullets with `auto: true` are written by scripts/update.py; all others are written by hand"
+              " and never changed by it.\n")
+    NEWS.write_text(header + yaml.dump(news, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=1000))

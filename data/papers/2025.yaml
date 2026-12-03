@@ -8,6 +8,7 @@
   pdf: https://www.usenix.org/system/files/osdi25-guo.pdf
   code: https://github.com/thustorage/PipeANN
   source: dblp
+  added: 2026-10
 
 - title: 'Compass: Encrypted Semantic Search with High Accuracy'
   authors: [Jinhao Zhu, Liana Patel, Matei Zaharia, Raluca Ada Popa]
@@ -19,6 +20,7 @@
   pdf: https://www.usenix.org/system/files/osdi25-zhu-jinhao.pdf
   code: https://github.com/Clive2312/compass
   source: dblp
+  added: 2026-10
 
 - title: 'Quake: Adaptive Indexing for Vector Search'
   authors: [Jason Mohoney, Devesh Sarda, Mengze Tang, Shihabur Rahman Chowdhury, Anil Pacaci, Ihab F. Ilyas, Theodoros Rekatsinas, Shivaram Venkataraman]
@@ -30,6 +32,7 @@
   pdf: https://www.usenix.org/system/files/osdi25-mohoney.pdf
   code: https://github.com/marius-team/quake
   source: dblp
+  added: 2026-10
 
 - title: Accelerating Retrieval-Augmented Generation
   authors: [Derrick Quinn, Mohammad Nouri, Neel Patel, John Salihu, Alireza Salemi, Sukhan Lee, Hamed Zamani, Mohammad Alian]
@@ -41,6 +44,7 @@
   arxiv: https://arxiv.org/abs/2412.15246
   code: https://github.com/architecture-research-group/iks_simulator
   source: dblp
+  added: 2026-10
 
 - title: Accelerating Graph Indexing for ANNS on Modern CPUs
   authors: [Mengzhao Wang, Haotian Wu, Xiangyu Ke, Yunjun Gao, Yifan Zhu, Wenchao Zhou]
@@ -52,6 +56,7 @@
   arxiv: https://arxiv.org/abs/2502.18113
   code: https://github.com/ZJU-DAILY/HNSW-Flash
   source: dblp
+  added: 2026-10
 
 - title: 'DEG: Efficient Hybrid Vector Search Using the Dynamic Edge Navigation Graph'
   authors: [Ziqi Yin, Jianyang Gao, Pasquale Balsebre, Gao Cong, Cheng Long]
@@ -63,6 +68,7 @@
   arxiv: https://arxiv.org/abs/2502.07343
   code: https://github.com/Heisenberg-Yin/DEG
   source: dblp
+  added: 2026-10
 
 - title: 'DIGRA: A Dynamic Graph Indexing for Approximate Nearest Neighbor Search with Range Filter'
   authors: [Mengxu Jiang, Zhi Yang, Fangyuan Zhang, Guanhao Hou, Jieming Shi, Wenchao Zhou, Feifei Li, Sibo Wang]
@@ -73,6 +79,7 @@
   url: https://doi.org/10.1145/3725399
   code: https://github.com/CUHK-DBGroup/DIGRA
   source: dblp
+  added: 2026-10
 
 - title: Efficient Dynamic Indexing for Range Filtered Approximate Nearest Neighbor Search
   authors: [Fangyuan Zhang, Mengxu Jiang, Guanhao Hou, Jieming Shi, Hua Fan, Wenchao Zhou, Feifei Li, Sibo Wang]
@@ -83,6 +90,7 @@
   url: https://doi.org/10.1145/3725401
   code: https://github.com/CUHK-DBGroup/RangePQ
   source: dblp
+  added: 2026-10
 
 - title: Fast Approximate Similarity Join in Vector Databases
   authors: [Jiadong Xie, Jeffrey Xu Yu, Yingfan Liu]
@@ -92,6 +100,7 @@
   tags: [join]
   url: https://doi.org/10.1145/3725403
   source: dblp
+  added: 2026-10
 
 - title: 'Graph-Based Vector Search: An Experimental Evaluation of the State-of-the-Art'
   authors: [Ilias Azizi, Karima Echihabi, Themis Palpanas]
@@ -103,6 +112,7 @@
   arxiv: https://arxiv.org/abs/2502.05575
   code: https://github.com/iliasazizi/GVS
   source: dblp
+  added: 2026-10
 
 - title: 'iRangeGraph: Improvising Range-dedicated Graphs for Range-filtering Nearest Neighbor Search'
   authors: [Yuexuan Xu, Jianyang Gao, Yutong Gou, Cheng Long, Christian S. Jensen]
@@ -113,6 +123,18 @@
   arxiv: https://arxiv.org/abs/2409.02571
   code: https://github.com/YuexuanXu7/iRangeGraph
   source: dblp
+  added: 2026-10
+
+- title: 'MicroNN: An On-device Disk-resident Updatable Vector Database'
+  authors: [Pound et al.]
+  venue: SIGMOD
+  year: 2025
+  category: out-of-core-system
+  tags: [on-device, dynamic, disk]
+  url: https://dl.acm.org/doi/abs/10.1145/3722212.3724444
+  note: SIGMOD 2025 Industrial Track (Companion proceedings).
+  source: companion
+  added: 2026-12
 
 - title: 'MIRAGE-ANNS: Mixed Approach Graph-based Indexing for Approximate Nearest Neighbor Search'
   authors: [Sairaj Voruganti, M. Tamer Özsu]
@@ -122,6 +144,7 @@
   tags: [graph]
   url: https://doi.org/10.1145/3725325
   source: dblp
+  added: 2026-10
 
 - title: 'Navigating Labels and Vectors: A Unified Approach to Filtered Approximate Nearest Neighbor Search'
   authors: [Yuzheng Cai, Jiayang Shi, Yizhuo Chen, Weiguo Zheng]
@@ -131,6 +154,7 @@
   url: https://doi.org/10.1145/3698822
   code: https://github.com/YZ-Cai/Unified-Navigating-Graph
   source: dblp
+  added: 2026-10
 
 - title: 'PDX: A Data Layout for Vector Similarity Search'
   authors: [Leonardo Kuffó, Elena Krippner, Peter Boncz]
@@ -142,6 +166,7 @@
   arxiv: https://arxiv.org/abs/2503.04422
   code: https://github.com/cwida/PDX
   source: dblp
+  added: 2026-10
 
 - title: 'PQCache: Product Quantization-based KVCache for Long Context LLM Inference'
   authors: [Hailin Zhang, Xiaodong Ji, Yilin Chen, Fangcheng Fu, Xupeng Miao, Xiaonan Nie, Weipeng Chen, Bin Cui]
@@ -153,6 +178,7 @@
   arxiv: https://arxiv.org/abs/2407.12820
   code: https://github.com/HugoZHL/PQCache
   source: dblp
+  added: 2026-10
 
 - title: Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search
   authors: [Jianyang Gao, Yutong Gou, Yuexuan Xu, Yongyi Yang, Cheng Long, Raymond Chi-Wing Wong]
@@ -164,6 +190,7 @@
   arxiv: https://arxiv.org/abs/2409.09913
   code: https://github.com/VectorDB-NTU/Extended-RaBitQ
   source: dblp
+  added: 2026-10
 
 - title: 'RWalks: Random Walks as Attribute Diffusers for Filtered Vector Search'
   authors: [Anas Ait Aomar, Karima Echihabi, Marco Arnaboldi, Ioannis Alagiannis, Damien Hilloulin, Manal Cherkaoui]
@@ -173,6 +200,7 @@
   url: https://doi.org/10.1145/3725349
   code: https://github.com/AnasAito/rwalks-reproduce-v2
   source: dblp
+  added: 2026-10
 
 - title: 'Subspace Collision: An Efficient and Accurate Framework for High-dimensional Approximate Nearest Neighbor Search'
   authors: [Jiuqi Wei, Xiaodong Lee, Zhenyu Liao, Themis Palpanas, Botao Peng]
@@ -183,6 +211,7 @@
   arxiv: https://arxiv.org/abs/2411.14754
   code: https://github.com/WeiJiuQi/SuCo
   source: dblp
+  added: 2026-10
 
 - title: 'SymphonyQG: Towards Symphonious Integration of Quantization and Graph for Approximate Nearest Neighbor Search'
   authors: [Yutong Gou, Jianyang Gao, Yuexuan Xu, Cheng Long]
@@ -194,6 +223,19 @@
   arxiv: https://arxiv.org/abs/2411.12229
   code: https://github.com/gouyt13/SymphonyQG
   source: dblp
+  added: 2026-10
+
+- title: 'TigerVector: Supporting Vector Search in Graph Databases for Advanced RAGs'
+  authors: [Shige Liu, Zhifang Zeng, Li Chen, Adil Ainihaer, Arun Ramasami, Songting Chen, Yu Xu, Mingxi Wu, Jianguo Wang]
+  venue: SIGMOD
+  year: 2025
+  category: other-system
+  tags: [graph-dbms, filtered, rag]
+  url: https://doi.org/10.1145/3722212.3724456
+  arxiv: https://arxiv.org/abs/2501.11216
+  note: SIGMOD 2025 Industrial Track (Companion proceedings).
+  source: companion
+  added: 2026-12
 
 - title: 'Tribase: A Vector Data Query Engine for Reliable and Lossless Pruning Compression using Triangle Inequalities'
   authors: [Qian Xu, Juan Yang, Feng Zhang, Junda Pan, Kang Chen, Youren Shen, Amelie Chi Zhou, Xiaoyong Du]
@@ -203,6 +245,7 @@
   url: https://doi.org/10.1145/3709743
   code: https://github.com/xuqianmamba/Tribase
   source: dblp
+  added: 2026-10
 
 - title: 'Accelerating Approximate Nearest Neighbor Search in Hierarchical Graphs: Efficient Level Navigation with Shortcuts'
   authors: [Zengyang Gong, Yuxiang Zeng, Lei Chen]
@@ -213,6 +256,7 @@
   url: https://www.vldb.org/pvldb/vol18/p3518-chen.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p3518-chen.pdf
   source: dblp
+  added: 2026-10
 
 - title: 'BigVectorBench: Heterogeneous Data Embedding and Compound Queries are Essential in Evaluating Vector Databases'
   authors: [Guoxin Kang, Zhongxin Ge, Jingpei Hu, Xueya Zhang, Lei Wang, Jianfeng Zhan]
@@ -223,6 +267,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1536-zhan.pdf
   code: https://github.com/BenchCouncil/BigVectorBench
   source: dblp
+  added: 2026-10
 
 - title: 'Cardinality Estimation for Similarity Search on High-Dimensional Data Objects: The Impact of Reference Objects'
   authors: [Hai Lan, Shixun Huang, Zhifeng Bao, Renata Borovica-Gajic]
@@ -233,6 +278,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p544-bao.pdf
   code: https://github.com/rmitbggroup/CE4HD
   source: dblp
+  added: 2026-10
 
 - title: 'Chameleon: a Heterogeneous and Disaggregated Accelerator System for Retrieval-Augmented Language Models'
   authors: [Wenqi Jiang, Marco Zeller, Roger Waleffe, Torsten Hoefler, Gustavo Alonso]
@@ -244,6 +290,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p42-jiang.pdf
   code: https://github.com/WenqiJiang/Chameleon
   source: dblp
+  added: 2026-10
 
 - title: Cost-Effective, Low Latency Vector Search with Azure Cosmos DB
   authors: [Nitish Upreti, Harsha Vardhan Simhadri, Hari Sudan Sundar, Krishnan Sundaram, Samer Boshra, Balachandar Perumalswamy, Shivam Atri, Martin Chisholm, Revti Raman Singh, Greg Yang, Tamara Hass, Nitesh Dudhey, Subramanyam Pattipaka, Mark Hildebrand, Magdalen Dobson, Jack Moffitt, Haiyang Xu, Naren Datha, Suryansh Gupta, Ravishankar Krishnaswamy, Prashant Gupta, Abhishek Sahu, Hemeswari Varada, Sudhanshu Barthwal, Ritika Mor, James Codella, Shaun Cooper, Kevin Pilch, Simon Moreno, Aayush Kataria, Santosh Kulkarni, Neil Deshpande, Amar Sagare, Dinesh Billa, Zishan Fu, Vipul Vishal]
@@ -254,6 +301,7 @@
   url: https://www.vldb.org/pvldb/vol18/p5166-upreti.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p5166-upreti.pdf
   source: dblp
+  added: 2026-10
 
 - title: Cracking Vector Search Indexes
   authors: [Vasilis Mageirakos, Bowen Wu, Gustavo Alonso]
@@ -265,6 +313,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p3951-mageirakos.pdf
   code: https://github.com/mageirakos/crack-ivf-vldb
   source: dblp
+  added: 2026-10
 
 - title: Dynamic Range-Filtering Approximate Nearest Neighbor Search
   authors: [Zhencan Peng, Miao Qiao, Wenchao Zhou, Feifei Li, Dong Deng]
@@ -276,6 +325,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p3256-deng.pdf
   code: https://github.com/rutgers-db/DynamicSegmentGraph
   source: dblp
+  added: 2026-10
 
 - title: Efficient Data-aware Distance Comparison Operations for High-Dimensional Approximate Nearest Neighbor Search
   authors: [Liwei Deng, Penghao Chen, Ximu Zeng, Tianfu Wang, Yan Zhao, Kai Zheng]
@@ -286,6 +336,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p812-zheng.pdf
   code: https://github.com/Ur-Eine/DADE
   source: dblp
+  added: 2026-10
 
 - title: Fast Graph Vector Search via Hardware Acceleration and Delayed-Synchronization Traversal
   authors: [Wenqi Jiang, Hang Hu, Torsten Hoefler, Gustavo Alonso]
@@ -297,6 +348,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p3797-jiang.pdf
   code: https://github.com/fpgasystems/Falcon-accelerate-graph-vector-search
   source: dblp
+  added: 2026-10
 
 - title: 'FedVSE: A Privacy-Preserving and Efficient Vector Search Engine for Federated Databases'
   authors: [Zeheng Fan, Yuxiang Zeng, Zhuanglin Zheng, Yongxin Tong]
@@ -307,16 +359,19 @@
   url: https://www.vldb.org/pvldb/vol18/p5371-tong.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p5371-tong.pdf
   source: dblp
+  added: 2026-10
 
 - title: 'Filtered Vector Search: State-of-the-art and Research Challenges'
   authors: [Helena Caminal, Yannis Chronis, Yannis Papakonstantinou, Fatma Özcan, Anastasia Ailamaki]
   venue: VLDB
   year: 2025
   category: survey
+  also: [filtered-algorithm]
   tags: [filtered]
   url: https://www.vldb.org/pvldb/vol18/p5488-caminal.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p5488-caminal.pdf
   source: dblp
+  added: 2026-10
 
 - title: 'GaussDB-Vector: A Large-Scale Persistent Real-Time Vector Database for LLM Applications'
   authors: [Guoliang Li, Ji Sun, James Pan, Jiang Wang, Yongqing Xie, Ruicheng Liu, Wen Nie]
@@ -327,6 +382,7 @@
   url: https://www.vldb.org/pvldb/vol18/p4951-sun.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p4951-sun.pdf
   source: dblp
+  added: 2026-10
 
 - title: 'GTI: Graph-based Tree Index with Logarithm Updates for Nearest Neighbor Search in High-Dimensional Spaces'
   authors: [Ruiyao Ma, Yifan Zhu, Baihua Zheng, Lu Chen, Congcong Ge, Yunjun Gao]
@@ -338,6 +394,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p986-gao.pdf
   code: https://github.com/ZJU-DAILY/GTI-Graph-based-Tree-Index
   source: dblp
+  added: 2026-10
 
 - title: 'HAKES: Scalable Vector Database for Embedding Search Service'
   authors: [Guoyu Hu, Shaofeng Cai, Tien Tuan Anh Dinh, Zhongle Xie, Cong Yue, Gang Chen, Beng Chin Ooi]
@@ -348,6 +405,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p3049-ooi.pdf
   code: https://github.com/nusdbsystem/HAKES
   source: dblp
+  added: 2026-10
 
 - title: Maximum Inner Product is Query-Scaled Nearest Neighbor
   authors: [Tingyang Chen, Cong Fu, Kun Wang, Xiangyu Ke, Yunjun Gao, Wenchao Zhou, Yabo Ni, Anxiang Zeng]
@@ -359,17 +417,20 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1770-ke.pdf
   code: https://github.com/ZJU-DAILY/PSP
   source: dblp
+  added: 2026-10
 
 - title: 'NaviX: A Native Vector Index Design for Graph DBMSs With Robust Predicate-Agnostic Search Performance'
   authors: [Gaurav Sehgal, Semih Salihoglu]
   venue: VLDB
   year: 2025
   category: other-system
+  also: [filtered-algorithm]
   tags: [filtered, graph-dbms]
   url: https://www.vldb.org/pvldb/vol18/p4438-sehgal.pdf
   pdf: https://www.vldb.org/pvldb/vol18/p4438-sehgal.pdf
   code: https://github.com/gaurav8297/kuzu
   source: dblp
+  added: 2026-10
 
 - title: 'Not Small Enough? SegPQ: A Learned Approach to Compress Product Quantization Codebooks'
   authors: [Qiyu Liu, Yanlin Qi, Siyuan Han, Jingshu Peng, Jin Li, Lei Chen]
@@ -381,6 +442,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p3730-liu.pdf
   code: https://github.com/qyliu-hkust/segpq
   source: dblp
+  added: 2026-10
 
 - title: Revisiting the Index Construction of Proximity Graph-Based Approximate Nearest Neighbor Search
   authors: [Shuo Yang, Jiadong Xie, Yingfan Liu, Jeffrey Xu Yu, Xiyue Gao, Qianru Wang, Yanguo Peng, Jiangtao Cui]
@@ -392,6 +454,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1825-liu.pdf
   code: https://github.com/xdyangsh/FastKCNA
   source: dblp
+  added: 2026-10
 
 - title: 'Select Edges Wisely: Monotonic Path Aware Graph Layout Optimization for Disk-based ANN Search'
   authors: [Ziyang Yue, Bolong Zheng, Ling Xu, Kanru Xu, Shuhao Zhang, Yajuan Du, Yunjun Gao, Xiaofang Zhou, Christian S. Jensen]
@@ -403,6 +466,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p4337-zheng.pdf
   code: https://github.com/CodenameYZY/MARGO
   source: dblp
+  added: 2026-10
 
 - title: 'SIEVE: Effective Filtered Vector Search with Collection of Indexes'
   authors: [Zhaoheng Li, Silu Huang, Wei Ding, Yongjoo Park, Jianjun Chen]
@@ -413,6 +477,21 @@
   pdf: https://www.vldb.org/pvldb/vol18/p4723-li.pdf
   code: https://github.com/BillyZhaohengLi/SIEVE-vldb25
   source: dblp
+  added: 2026-10
+
+- title: 'Steiner-Hardness: A Query Hardness Measure for Graph-Based ANN Indexes'
+  authors: [Zeyu Wang, Qitong Wang, Xiaoxing Cheng, Peng Wang, Themis Palpanas, Wei Wang]
+  venue: VLDB
+  year: 2025
+  category: benchmark
+  also: [search-optimization]
+  tags: [graph, hardness]
+  url: https://vldb.org/pvldb/vol17/p4668-wang.pdf
+  arxiv: https://arxiv.org/abs/2408.13899
+  code: https://github.com/DSM-fudan/Steiner-hardness
+  note: PVLDB 17(13), presented at VLDB 2025.
+  source: pvldb
+  added: 2026-12
 
 - title: Turbocharging Vector Databases using Modern SSDs
   authors: [Joobo Shim, Jaewon Oh, Hongchan Roh, Jaeyoung Do, Sang-Won Lee]
@@ -424,6 +503,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p4710-do.pdf
   code: https://github.com/FlashSQL/io-optimized-pgvector
   source: dblp
+  added: 2026-10
 
 - title: 'UNIFY: Unified Index for Range Filtered Approximate Nearest Neighbors Search'
   authors: [Anqi Liang, Pengcheng Zhang, Bin Yao, Zhongpu Chen, Yitong Song, Guangxu Cheng]
@@ -434,6 +514,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1118-yao.pdf
   code: https://github.com/sjtu-dbgroup/UNIFY
   source: dblp
+  added: 2026-10
 
 - title: Unleashing Graph Partitioning for Large-Scale Nearest Neighbor Search
   authors: [Lars Gottesbüren, Laxman Dhulipala, Rajesh Jayaram, Jakub Lacki]
@@ -445,6 +526,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1649-gottesbueren.pdf
   code: https://github.com/larsgottesbueren/gp-ann
   source: dblp
+  added: 2026-10
 
 - title: 'VSAG: An Optimized Search Framework for Graph-based Approximate Nearest Neighbor Search'
   authors: [Xiaoyao Zhong, Haotian Li, Jiabao Jin, Mingyu Yang, Deming Chu, Xiangyu Wang, Zhitao Shen, Wei Jia, George Gu, Yi Xie, Xuemin Lin, Heng Tao Shen, Jingkuan Song, Peng Cheng]
@@ -456,6 +538,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p5017-cheng.pdf
   code: https://github.com/antgroup/vsag
   source: dblp
+  added: 2026-10
 
 - title: 'VStream: A Distributed Streaming Vector Search System'
   authors: [Shenghao Gong, Haobo Sun, Ziquan Fang, Liu Liu, Lu Chen, Yunjun Gao]
@@ -467,6 +550,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p1593-gao.pdf
   code: https://github.com/ZJU-DAILY/VStream
   source: dblp
+  added: 2026-10
 
 - title: 'Wolverine: Highly Efficient Monotonic Search Path Repair for Graph-based ANN Index Updates'
   authors: [Dawei Liu, Bolong Zheng, Ziyang Yue, Fuhao Ruan, Xiaofang Zhou, Christian S. Jensen]
@@ -478,6 +562,7 @@
   pdf: https://www.vldb.org/pvldb/vol18/p2268-zheng.pdf
   code: https://github.com/LDW2020/Wolverine
   source: dblp
+  added: 2026-10
 
 - title: 'ANSMET: Approximate Nearest Neighbor Search with Near-Memory Processing and Hybrid Early Termination'
   authors: [Yiwei Li, Yuxin Jin, Boyu Tian, et al.]
@@ -489,6 +574,7 @@
   pdf: https://people.iiis.tsinghua.edu.cn/~gaomy/pubs/ansmet.isca25.pdf
   code: https://github.com/tsinghua-ideal/ANSMET
   source: program
+  added: 2026-10
 
 - title: 'DReX: Accurate and Scalable Dense Retrieval Acceleration via Algorithmic-Hardware Codesign'
   authors: [Derrick Quinn, E. Ezgi Yücel, Martin Prammer, et al.]
@@ -498,6 +584,7 @@
   tags: [near-memory, rag]
   url: https://par.nsf.gov/biblio/10634219
   source: program
+  added: 2026-10
 
 - title: 'Hermes: Algorithm-System Co-design for Efficient Retrieval-Augmented Generation At-Scale'
   authors: [Michael Shen, Muhammad Umar, Kiwan Maeng, et al.]
@@ -508,6 +595,7 @@
   url: https://pure.psu.edu/en/publications/hermes-algorithm-system-co-design-for-efficient-retrieval-augment/
   code: https://github.com/S4AI-CornellTech/Hermes
   source: program
+  added: 2026-10
 
 - title: 'HeterRAG: Heterogeneous Processing-in-Memory Acceleration for Retrieval-augmented Generation'
   authors: [Chaoqiang Liu, Haifeng Liu, Dan Chen, et al.]
@@ -516,6 +604,7 @@
   category: domain-specific-accelerator
   tags: [pim, rag]
   source: program
+  added: 2026-10
 
 - title: In-Storage Acceleration of Retrieval Augmented Generation as a Service
   authors: [Rohan Mahapatra, Harsha Santhanam, Christopher Priebe, et al.]
@@ -525,6 +614,7 @@
   tags: [in-storage, rag]
   url: https://doi.org/10.1145/3695053.3731032
   source: program
+  added: 2026-10
 
 - title: 'RAGO: Systematic Performance Optimization for Retrieval-Augmented Generation Serving'
   authors: [Wenqi Jiang, Suvinay Subramanian, Cat Graves, et al.]
@@ -536,6 +626,7 @@
   arxiv: https://arxiv.org/abs/2503.14649
   code: https://github.com/google/rago
   source: program
+  added: 2026-10
 
 - title: 'REIS: A High-Performance and Energy-Efficient Retrieval System with In-Storage Processing'
   authors: [Kangqi Chen, Andreas Kosmas Kakolyris, Rakesh Nadig, Manos Frouzakis, et al.]
@@ -545,6 +636,7 @@
   tags: [in-storage, ivf, rag]
   arxiv: https://arxiv.org/abs/2506.16444
   source: program
+  added: 2026-10
 
 - title: Accelerating Retrieval Augmented Language Model via PIM and PNM Integration
   authors: [Je-Woo Jang, Junyong Oh, et al.]
@@ -554,6 +646,7 @@
   tags: [pim, near-memory, ivf, quantization, rag]
   url: https://doi.org/10.1145/3725843.3756020
   source: program
+  added: 2026-10
 
 - title: Characterizing and Optimizing Realistic Workloads on a Commercial Compute-in-SRAM Device
   authors: [Niansong Zhang, Wenbo Zhu, Courtney Golden, et al.]
@@ -566,6 +659,7 @@
   code: https://github.com/cornell-zhang/apu-micro25-artifact
   note: Characterization paper; its main case study is RAG retrieval on the GSI APU.
   source: program
+  added: 2026-10
 
 - title: 'AccelES: Accelerating Top-K SpMV for Embedding Similarity via Low-bit Pruning'
   authors: [Jiaqi Zhai, Xuanhua Shi, Kaiyi Huang, et al.]
@@ -576,6 +670,7 @@
   url: https://doi.org/10.1109/HPCA61900.2025.00077
   note: Exact (not approximate) top-K embedding similarity search; adjacent to ANNS.
   source: dblp
+  added: 2026-10
 
 - title: 'NeuVSA: A Unified and Efficient Accelerator for Neural Vector Search'
   authors: [Ziming Yuan, Lei Dai, Wen Li, et al.]
@@ -585,6 +680,7 @@
   tags: [quantization, learned]
   url: https://doi.org/10.1109/HPCA61900.2025.00065
   source: dblp
+  added: 2026-10
 
 - title: 'DRIM-ANN: An Approximate Nearest Neighbor Search Engine based on Commercial DRAM-PIMs'
   authors: [Mingkai Chen, Tianhua Han, Cheng Liu, et al.]
@@ -596,6 +692,7 @@
   arxiv: https://arxiv.org/abs/2410.15621
   code: https://github.com/KMC20/DRIM-ANN
   source: dblp
+  added: 2026-10
 
 - title: 'UpANNS: Enhancing Billion-Scale ANNS Efficiency with Real-World PIM Architecture'
   authors: [Sitian Chen, Amelie Chi Zhou, Yucheng Shi, et al.]
@@ -607,6 +704,7 @@
   arxiv: https://arxiv.org/abs/2410.23805
   code: https://github.com/steam009/UpANNS
   source: dblp
+  added: 2026-10
 
 - title: 'PANNS: Enhancing Graph-based Approximate Nearest Neighbor Search through Recency-aware Construction and Parameterized Search'
   authors: [Xizhe Yin, Chao Gao, Zhijia Zhao, et al.]
@@ -616,3 +714,4 @@
   tags: [graph]
   url: https://doi.org/10.1145/3710848.3710867
   source: dblp
+  added: 2026-10

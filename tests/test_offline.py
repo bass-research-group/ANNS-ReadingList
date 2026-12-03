@@ -147,3 +147,112 @@ def test_official_page_micro_program():
     assert amg[4:7] == ["Sungju Kim", "Hyunkyun Shin", "Daehoon Kim"] and len(amg) == 8
     assert recs[-1]["authors"][-1] == "Mingu Kang"  # nested parentheses in the affiliation
     assert update.expand("https://www.microarch.org/micro{year-1967}/program/", 2026).endswith("micro59/program/")
+
+
+def test_official_page_html_with_wrapped_titles():
+    """Regression for the 2026-12-03 run: wrapped titles, entities and non-papers on a real HTML page."""
+    recs = update.parse_official_page((FIX / "sigmod-papers-wrapped.html").read_text(), "SIGMOD", 2026, CFG)
+    titles = [r["title"] for r in recs]
+    assert titles == [
+        "Through the Lens of Hubness: A Revisit on Graph-Based Approximate Nearest Neighbor Search: "
+        "[Experiments & Analysis]",
+        "FlashANNS: GPU-Driven Asynchronous I/O Pipelining for Eliminating Storage-Compute Bottlenecks in "
+        "Billion-Scale Similarity Search",
+        "AMG: AMX–GPU Cooperative Acceleration of Billion-Scale ANNS via GEMM Reformulation",
+    ]
+    assert recs[0]["authors"] == ["Alice Smith", "Bob Jones"]
+    # every one of them is already in the list, so merging adds nothing
+    papers = load_papers()
+    before = len(papers)
+    added, _ = update.merge(papers, recs, CFG, log=lambda m: None)
+    assert not added and len(papers) == before
+
+
+def test_cut_off_titles_are_dropped_and_near_duplicates_matched():
+    page = "* CMANNS: GPU-Accelerated Graph Index Construction for ANNS via Compute–\nBob (U)\n"
+    assert update.parse_official_page(page, "SIGMOD", 2026, CFG) == []
+    papers = load_papers()
+    rec = {"title": "CMANNS: GPU-Accelerated Graph Index Construction for ANNS via Compute-Memory",
+           "authors": ["(see program)"], "venue": "SIGMOD", "year": 2026, "source": "program"}
+    added, _ = update.merge(papers, [rec], CFG, log=lambda m: None)
+    assert not added
+    assert update.NON_PAPER.search("Reproducibility Report for SC25 Paper DRIM-ANN")
+
+
+def test_community_list_parser():
+    recs = update.parse_community_list((FIX / "community-lists-excerpt.md").read_text(), CFG)
+    by = {r["title"].split(":")[0]: r for r in recs}
+    assert set(by) == {"CAMP-HNSW", "Fast Label-Filtering Approximate Nearest Neighbor Search via Progressive "
+                       "Label Set Stratification", "MERIT", "GustANN", "Filtered Vector Search",
+                       "UAccelerating Approximate Nearest Neighbor Search in Hierarchical Graphs"}  # no arXiv/2019
+    assert (by["CAMP-HNSW"]["venue"], by["CAMP-HNSW"]["year"]) == ("VLDB", 2027)
+    assert "status" not in by["CAMP-HNSW"] and by["CAMP-HNSW"]["url"].endswith("p438-jin.pdf")
+    assert by["MERIT"]["status"] == "accepted" and by["MERIT"]["arxiv"].endswith("2607.29173")
+
+
+def test_title_variants_match_known_papers():
+    """Variants seen across sources: system-name prefix, renamed subtitle, typo."""
+    recs = update.parse_community_list((FIX / "community-lists-excerpt.md").read_text(), CFG)
+    variants = [r for r in recs if r["title"].split(":")[0] in
+                ("GustANN", "Filtered Vector Search", "UAccelerating Approximate Nearest Neighbor Search in "
+                 "Hierarchical Graphs")]
+    papers = load_papers()
+    added, _ = update.merge(papers, variants, CFG, log=lambda m: None)
+    assert added == []
+    # ...while two different papers with similar titles stay apart
+    assert update.near_duplicate(norm_title("Dynamic Graph Indexing for Label-Filtered Approximate Nearest "
+                                            "Neighbor Search"),
+                                 {norm_title("Efficient Dynamic Indexing for Range Filtered Approximate Nearest "
+                                             "Neighbor Search"): {}}, fuzzy=True) is None
+
+
+def test_pvldb_volume_in_arxiv_comment_and_rollover_issue():
+    assert update.accepted_venue_year("Accepted to PVLDB Vol. 20", ["VLDB"], 2027, volume="20")
+    assert update.accepted_venue_year("To appear in PVLDB 20(3)", ["VLDB"], 2027, volume="20")
+    assert not update.accepted_venue_year("PVLDB 19 (2026)", ["VLDB"], 2027, volume="20")
+    text = (FIX / "sparql-journals-pvldb-pvldb19-trimmed.json").read_text()
+    assert update.parse_sparql_toc(text, "VLDB", 2026, issues={"999"}) == []
+
+
+def test_news_auto_bullets_keep_hand_written_ones(tmp_path, monkeypatch):
+    import readinglist
+    news_file = tmp_path / "news.yaml"
+    news_file.write_text("- month: 2027-01\n  items:\n  - {type: highlight, text: hand-written}\n")
+    monkeypatch.setattr(readinglist, "NEWS", news_file)
+    added = [{"title": "TridentANN: Fast ANNS", "venue": "ISCA", "year": 2026, "category": "indexing-algorithm"},
+             {"title": "Some Filtered Vector Search Paper", "venue": "SIGMOD", "year": 2027,
+              "category": "filtered-algorithm"},
+             {"title": "Plain Graph Index", "venue": "VLDB", "year": 2027, "category": "indexing-algorithm"}]
+    published = [{"title": "Black-Hole Attack: X", "venue": "VLDB", "year": 2027}]
+    update.add_news(added, published, CFG, month="2027-01")
+    items = readinglist.load_news()[0]["items"]
+    assert items[0] == {"type": "highlight", "text": "hand-written"}
+    types = [i["type"] for i in items[1:]]
+    assert types == ["new", "suggested", "suggested", "published"]  # the plain graph paper is not flagged
+    assert "3 new papers" in items[1]["text"] and all(i.get("auto") for i in items[1:])
+    update.add_news([], [], CFG, month="2027-02")  # nothing new: no empty month entry
+    assert [e["month"] for e in readinglist.load_news()] == ["2027-01"]
+
+
+def test_news_renders_newest_first():
+    news = [{"month": "2026-10", "items": [{"type": "launch", "text": "a"}]},
+            {"month": "2026-12", "items": [{"type": "new", "text": "b"}]}]
+    lines = build.news_lines(news)
+    assert lines[0].startswith("- 2026-12:") and lines[1].startswith("- 2026-10:")
+
+
+def test_cross_listing_points_instead_of_duplicating():
+    papers = load_papers()
+    build.CATEGORY_NAMES.update({k: c["name"] for k, c in CFG["categories"].items()})
+    text = build.listing(papers, CFG)
+    vader = next(p for p in papers if p["title"].startswith("VADER"))
+    assert text.count(f"**{vader['title']}**") == 1           # one full entry, in the primary sub-topic
+    assert f"](#{build.paper_anchor(vader)})" in text         # plus a pointer from Filtered ANNS
+    assert "Also in: Filtered ANNS Algorithms" in text
+    assert build.short_label("VecBench: A Controllable Benchmark: [Experiments & Analysis]") == "VecBench"
+
+
+def test_new_badge_marks_latest_update_only():
+    papers = [{"added": "2026-10"}, {"added": "2026-12"}, {}]
+    assert build.new_months(papers, {"new_badge_updates": 1}) == {"2026-12"}
+    assert build.new_months(papers, {"new_badge_updates": 2}) == {"2026-12", "2026-10"}
